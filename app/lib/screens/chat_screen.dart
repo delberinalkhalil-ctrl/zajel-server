@@ -1,12 +1,10 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:record/record.dart';
 
@@ -15,10 +13,11 @@ import '../core/app_state.dart';
 import '../core/config.dart';
 import '../core/i18n.dart';
 import '../core/models.dart';
+import '../core/plat.dart';
 import '../core/session.dart';
 import '../widgets/chat_media.dart';
 import '../widgets/common.dart';
-import 'call_screen.dart';
+import 'calls.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key, required this.chatId});
@@ -47,6 +46,7 @@ class _ChatScreenState extends State<ChatScreen> {
   // voice message recording
   final AudioRecorder _rec = AudioRecorder();
   bool _recording = false;
+  bool _recOpus = false;
   DateTime? _recStart;
   Timer? _recTick;
   Duration _recLen = Duration.zero;
@@ -111,7 +111,7 @@ class _ChatScreenState extends State<ChatScreen> {
       showInfo(context, context.t('err_file_too_big'));
       return;
     }
-    final bytes = f.bytes ?? (f.path != null ? await File(f.path!).readAsBytes() : null);
+    final bytes = f.bytes ?? (f.path != null ? await readPathBytes(f.path!) : null);
     if (bytes == null) return;
     await _sendMedia('file', bytes, '', name: f.name);
   }
@@ -140,10 +140,11 @@ class _ChatScreenState extends State<ChatScreen> {
       if (mounted) showInfo(context, context.t('mic_denied'));
       return;
     }
-    final dir = await getTemporaryDirectory();
+    // Browsers without AAC recording (Chrome, Firefox) record Opus in WebM instead.
+    _recOpus = isWebApp && !await _rec.isEncoderSupported(AudioEncoder.aacLc);
     await _rec.start(
-      const RecordConfig(encoder: AudioEncoder.aacLc, bitRate: 64000, sampleRate: 44100, numChannels: 1),
-      path: '${dir.path}/voice_${DateTime.now().millisecondsSinceEpoch}.m4a',
+      RecordConfig(encoder: _recOpus ? AudioEncoder.opus : AudioEncoder.aacLc, bitRate: 64000, sampleRate: 44100, numChannels: 1),
+      path: await voicePath('m4a'),
     );
     _recStart = DateTime.now();
     _recTick = Timer.periodic(const Duration(milliseconds: 250), (_) {
@@ -167,13 +168,14 @@ class _ChatScreenState extends State<ChatScreen> {
       });
     }
     if (path == null) return;
-    final f = File(path);
     try {
       if (send && len >= const Duration(milliseconds: 800)) {
-        await _sendMedia('audio', await f.readAsBytes(), 'audio/mp4', name: 'voice.m4a', extra: {'dur': len.inMilliseconds});
+        final bytes = await readPathBytes(path);
+        await _sendMedia('audio', bytes, _recOpus ? 'audio/webm' : 'audio/mp4',
+            name: _recOpus ? 'voice.webm' : 'voice.m4a', extra: {'dur': len.inMilliseconds});
       }
     } finally {
-      if (await f.exists()) await f.delete();
+      await deletePath(path);
     }
   }
 
@@ -269,6 +271,7 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   Future<void> _call(Profile other, bool video) async {
+    if (isWebApp) return showInfo(context, context.t('web_calls'));
     final me = context.meNow;
     final cost = video ? Cfg.costVideo : Cfg.costVoice;
     final ok = await showDialog<bool>(

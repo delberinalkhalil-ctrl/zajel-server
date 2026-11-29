@@ -467,3 +467,9 @@ T.update({
 "gift_vip": "VIP {n} 天",
 "gift_points": "{n} 积分",
 })
+
+# web version
+T.update({
+"web_calls": "语音和视频通话请使用 Zajel 安卓应用。",
+"web_store": "购买请在 Zajel 安卓应用中通过 Google Play 完成。",
+})

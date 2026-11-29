@@ -118,7 +118,7 @@ var MEDIA_KINDS = ["image", "audio", "file"];
 var MEDIA_AFTER_MESSAGES = 6;
 var MAX_MEDIA_BYTES = 20 * 1024 * 1024;
 var MAX_AUDIO_MS = 5 * 60 * 1e3;
-var AUDIO_EXT = ["m4a", "aac", "mp3", "ogg", "opus", "wav"];
+var AUDIO_EXT = ["m4a", "aac", "mp3", "ogg", "opus", "wav", "webm"];
 var FILE_EXT = [
   "pdf",
   "txt",
@@ -166,7 +166,7 @@ function mediaExt(kind, body, name, mime) {
   if (kind === "image") return imageExt(body);
   const fromName = (/\.([a-z0-9]{1,5})$/i.exec(name)?.[1] ?? "").toLowerCase();
   if (kind === "audio") {
-    const fromMime = { "audio/mp4": "m4a", "audio/m4a": "m4a", "audio/x-m4a": "m4a", "audio/aac": "aac", "audio/mpeg": "mp3", "audio/ogg": "ogg", "audio/opus": "opus", "audio/wav": "wav", "audio/x-wav": "wav" };
+    const fromMime = { "audio/mp4": "m4a", "audio/m4a": "m4a", "audio/x-m4a": "m4a", "audio/aac": "aac", "audio/mpeg": "mp3", "audio/ogg": "ogg", "audio/opus": "opus", "audio/wav": "wav", "audio/x-wav": "wav", "audio/webm": "webm" };
     const e = AUDIO_EXT.includes(fromName) ? fromName : fromMime[mime.split(";")[0].trim().toLowerCase()];
     return e ?? null;
   }
@@ -186,7 +186,7 @@ function guard(chatRoot) {
     "RemoveType .php .phtml .phar",
     "<IfModule mod_headers.c>",
     "  Header set X-Content-Type-Options nosniff",
-    '  <FilesMatch "\\.(?!(jpg|png|webp|gif|m4a|aac|mp3|ogg|opus|wav)$)[^.]+$">',
+    '  <FilesMatch "\\.(?!(jpg|png|webp|gif|m4a|aac|mp3|ogg|opus|wav|webm)$)[^.]+$">',
     "    Header set Content-Disposition attachment",
     "  </FilesMatch>",
     "</IfModule>",

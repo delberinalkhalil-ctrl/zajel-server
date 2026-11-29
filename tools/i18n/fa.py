@@ -467,3 +467,9 @@ T.update({
 "gift_vip": "VIP برای {n} روز",
 "gift_points": "{n} امتیاز",
 })
+
+# web version
+T.update({
+"web_calls": "تماس صوتی و تصویری در اپ زاجل برای اندروید در دسترس است.",
+"web_store": "خرید از طریق Google Play در اپ زاجل برای اندروید در دسترس است.",
+})

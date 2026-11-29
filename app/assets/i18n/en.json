@@ -448,5 +448,7 @@
  "gift_title": "A gift from the Zajel team 🎁",
  "gift_pigeons": "{n} extra pigeons, used after today’s free ones",
  "gift_vip": "VIP for {n} days",
- "gift_points": "{n} points"
+ "gift_points": "{n} points",
+ "web_calls": "Voice and video calls are available in the Zajel Android app.",
+ "web_store": "Purchases are available in the Zajel Android app through Google Play."
 }

@@ -9,6 +9,7 @@ import 'core/billing.dart';
 import 'core/errors.dart';
 import 'core/lock.dart';
 import 'core/models.dart';
+import 'core/plat.dart';
 import 'core/session.dart';
 import 'firebase_options.dart';
 
@@ -20,7 +21,7 @@ Future<void> _onBackgroundMessage(RemoteMessage m) async {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  FirebaseMessaging.onBackgroundMessage(_onBackgroundMessage);
+  if (!isWebApp) FirebaseMessaging.onBackgroundMessage(_onBackgroundMessage);
   ErrorReporter.init();
   final app = AppState();
   await Future.wait([app.init(), LockService.instance.load(), Countries.load()]);

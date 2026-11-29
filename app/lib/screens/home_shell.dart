@@ -12,7 +12,7 @@ import '../core/models.dart';
 import '../core/push.dart';
 import '../core/session.dart';
 import '../widgets/common.dart';
-import 'call_screen.dart';
+import 'calls.dart';
 import 'chat_screen.dart';
 import 'chats_screen.dart';
 import 'inbox_screen.dart';

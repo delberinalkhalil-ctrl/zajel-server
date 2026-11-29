@@ -467,3 +467,9 @@ T.update({
 "gift_vip": "{n} दिनों के लिए VIP",
 "gift_points": "{n} अंक",
 })
+
+# web version
+T.update({
+"web_calls": "वॉइस और वीडियो कॉल ज़ाजेल के Android ऐप में उपलब्ध हैं।",
+"web_store": "खरीदारी ज़ाजेल के Android ऐप में Google Play से उपलब्ध है।",
+})

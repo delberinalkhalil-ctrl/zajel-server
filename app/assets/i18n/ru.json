@@ -448,5 +448,7 @@
  "gift_title": "Подарок от команды Zajel 🎁",
  "gift_pigeons": "{n} дополнительных голубей — после бесплатных на сегодня",
  "gift_vip": "VIP на {n} дн.",
- "gift_points": "{n} баллов"
+ "gift_points": "{n} баллов",
+ "web_calls": "Голосовые и видеозвонки доступны в приложении Zajel для Android.",
+ "web_store": "Покупки доступны в приложении Zajel для Android через Google Play."
 }

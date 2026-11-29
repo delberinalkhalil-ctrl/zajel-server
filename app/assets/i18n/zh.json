@@ -448,5 +448,7 @@
  "gift_title": "来自 Zajel 团队的礼物 🎁",
  "gift_pigeons": "额外 {n} 只信鸽，在今日免费额度用完后使用",
  "gift_vip": "VIP {n} 天",
- "gift_points": "{n} 积分"
+ "gift_points": "{n} 积分",
+ "web_calls": "语音和视频通话请使用 Zajel 安卓应用。",
+ "web_store": "购买请在 Zajel 安卓应用中通过 Google Play 完成。"
 }

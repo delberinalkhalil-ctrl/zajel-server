@@ -14,7 +14,7 @@ export const MEDIA_AFTER_MESSAGES = 6;
 export const MAX_MEDIA_BYTES = 20 * 1024 * 1024;
 export const MAX_AUDIO_MS = 5 * 60 * 1000;
 
-const AUDIO_EXT = ['m4a', 'aac', 'mp3', 'ogg', 'opus', 'wav'];
+const AUDIO_EXT = ['m4a', 'aac', 'mp3', 'ogg', 'opus', 'wav', 'webm'];
 const FILE_EXT = [
   'pdf', 'txt', 'csv', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'odt', 'ods', 'odp', 'rtf',
   'zip', 'rar', '7z', 'mp3', 'm4a', 'aac', 'ogg', 'wav', 'mp4', 'mov', '3gp', 'webm',
@@ -39,7 +39,7 @@ export function mediaExt(kind: MediaKind, body: Buffer, name: string, mime: stri
   if (kind === 'image') return imageExt(body);
   const fromName = (/\.([a-z0-9]{1,5})$/i.exec(name)?.[1] ?? '').toLowerCase();
   if (kind === 'audio') {
-    const fromMime: Record<string, string> = { 'audio/mp4': 'm4a', 'audio/m4a': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac', 'audio/mpeg': 'mp3', 'audio/ogg': 'ogg', 'audio/opus': 'opus', 'audio/wav': 'wav', 'audio/x-wav': 'wav' };
+    const fromMime: Record<string, string> = { 'audio/mp4': 'm4a', 'audio/m4a': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac', 'audio/mpeg': 'mp3', 'audio/ogg': 'ogg', 'audio/opus': 'opus', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/webm': 'webm' };
     const e = AUDIO_EXT.includes(fromName) ? fromName : fromMime[mime.split(';')[0].trim().toLowerCase()];
     return e ?? null;
   }
@@ -63,7 +63,7 @@ function guard(chatRoot: string) {
     'RemoveType .php .phtml .phar',
     '<IfModule mod_headers.c>',
     '  Header set X-Content-Type-Options nosniff',
-    '  <FilesMatch "\\.(?!(jpg|png|webp|gif|m4a|aac|mp3|ogg|opus|wav)$)[^.]+$">',
+    '  <FilesMatch "\\.(?!(jpg|png|webp|gif|m4a|aac|mp3|ogg|opus|wav|webm)$)[^.]+$">',
     '    Header set Content-Disposition attachment',
     '  </FilesMatch>',
     '</IfModule>',

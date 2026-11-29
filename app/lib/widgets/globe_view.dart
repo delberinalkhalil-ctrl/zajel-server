@@ -1,12 +1,9 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:webview_flutter/webview_flutter.dart';
-import 'package:webview_flutter_android/webview_flutter_android.dart';
 
 import '../core/models.dart';
+import 'globe_bridge_io.dart' if (dart.library.js_interop) 'globe_bridge_web.dart';
 
 /// One pigeon on the globe. Times are epoch milliseconds.
 class GlobeFlight {
@@ -54,31 +51,28 @@ class GlobeView extends StatefulWidget {
 }
 
 class _GlobeViewState extends State<GlobeView> {
-  late final WebViewController _c;
+  final GlobeBridge _b = GlobeBridge();
   bool _ready = false;
 
   @override
   void initState() {
     super.initState();
-    _c = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(const Color(0xFF02060F))
-      ..addJavaScriptChannel('Bridge', onMessageReceived: (m) {
-        if (m.message == 'ready') {
-          _ready = true;
-          _push();
-        }
-      })
-      ..loadFlutterAsset('assets/globe/globe.html');
-    // Let the globe play the pigeon's sounds (take-off, flight, landing) without waiting for a tap.
-    final p = _c.platform;
-    if (p is AndroidWebViewController) p.setMediaPlaybackRequiresUserGesture(false);
+    _b.onReady = () {
+      _ready = true;
+      _push();
+    };
   }
 
   @override
   void didUpdateWidget(covariant GlobeView old) {
     super.didUpdateWidget(old);
     _push();
+  }
+
+  @override
+  void dispose() {
+    _b.dispose();
+    super.dispose();
   }
 
   void _push() {
@@ -90,12 +84,9 @@ class _GlobeViewState extends State<GlobeView> {
       'effects': widget.effects,
       'color': widget.color,
     };
-    _c.runJavaScript('window.zajel && zajel.set(${jsonEncode(state)})');
+    _b.set(jsonEncode(state));
   }
 
   @override
-  Widget build(BuildContext context) => WebViewWidget(
-        controller: _c,
-        gestureRecognizers: {Factory<OneSequenceGestureRecognizer>(() => EagerGestureRecognizer())},
-      );
+  Widget build(BuildContext context) => _b.build();
 }

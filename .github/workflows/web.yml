@@ -1,0 +1,42 @@
+name: web
+# Builds the web version (bawer-kalash.com/zajel/app/). Every push checks that it compiles;
+# run it by hand with "publish" to store the built files in webapp/ for the cPanel deploy.
+on:
+  push:
+    paths: ['app/**', '.github/workflows/web.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Commit the build to webapp/
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+      - name: Build
+        run: flutter build web --release --base-href /zajel/app/ --pwa-strategy=none --dart-define=BUILD=web-${{ github.run_number }}
+      - name: Size
+        run: du -sh build/web && ls -la build/web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zajel-web
+          path: app/build/web
+      - name: Commit to webapp/
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+        working-directory: .
+        run: |
+          rm -rf webapp && cp -r app/build/web webapp
+          git config user.name "zajel-ci" && git config user.email "ci@users.noreply.github.com"
+          git add webapp
+          git commit -m "Web build ${{ github.run_number }} [skip ci]" || exit 0
+          git push

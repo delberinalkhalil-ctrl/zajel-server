@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/billing.dart';
 import '../core/config.dart';
 import '../core/i18n.dart';
+import '../core/plat.dart';
 import '../core/session.dart';
 import '../widgets/common.dart';
 
@@ -14,7 +15,7 @@ class StoreScreen extends StatelessWidget {
     try {
       await context.read<Billing>().buy(id);
     } catch (e) {
-      if (context.mounted) showInfo(context, context.t('store_unavailable'));
+      if (context.mounted) showInfo(context, context.t(isWebApp ? 'web_store' : 'store_unavailable'));
     }
   }
 
@@ -40,7 +41,7 @@ class StoreScreen extends StatelessWidget {
         ]),
       ),
       if (!b.available)
-        Padding(padding: const EdgeInsets.only(top: 12), child: Text(context.t('store_unavailable'), style: const TextStyle(color: kRed))),
+        Padding(padding: const EdgeInsets.only(top: 12), child: Text(context.t(isWebApp ? 'web_store' : 'store_unavailable'), style: const TextStyle(color: kRed))),
       if (b.error != null && b.error!.isNotEmpty)
         Padding(padding: const EdgeInsets.only(top: 12), child: Text(context.t('purchase_problem'), style: const TextStyle(color: kRed))),
       const SizedBox(height: 18),

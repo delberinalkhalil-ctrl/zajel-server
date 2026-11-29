@@ -467,3 +467,9 @@ T.update({
 "gift_vip": "VIP на {n} дн.",
 "gift_points": "{n} балів",
 })
+
+# web version
+T.update({
+"web_calls": "Голосові та відеодзвінки доступні в застосунку Zajel для Android.",
+"web_store": "Покупки доступні в застосунку Zajel для Android через Google Play.",
+})

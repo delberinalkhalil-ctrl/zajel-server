@@ -467,3 +467,9 @@ T.update({
 "gift_vip": "{n} gün VIP",
 "gift_points": "{n} puan",
 })
+
+# web version
+T.update({
+"web_calls": "Sesli ve görüntülü aramalar Zajel Android uygulamasında kullanılabilir.",
+"web_store": "Satın almalar Google Play üzerinden Zajel Android uygulamasında yapılabilir.",
+})

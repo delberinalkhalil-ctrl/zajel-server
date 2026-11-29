@@ -448,5 +448,7 @@
  "gift_title": "Zajel ekibinden bir hediye 🎁",
  "gift_pigeons": "Günün ücretsizlerinden sonra kullanılan {n} ek güvercin",
  "gift_vip": "{n} gün VIP",
- "gift_points": "{n} puan"
+ "gift_points": "{n} puan",
+ "web_calls": "Sesli ve görüntülü aramalar Zajel Android uygulamasında kullanılabilir.",
+ "web_store": "Satın almalar Google Play üzerinden Zajel Android uygulamasında yapılabilir."
 }

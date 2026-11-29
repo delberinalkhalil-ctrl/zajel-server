@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/app_state.dart';
 import '../core/config.dart';
 import '../core/i18n.dart';
+import '../core/plat.dart';
 import '../widgets/common.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -55,6 +56,10 @@ class _AuthScreenState extends State<AuthScreen> {
     if (_signUp && !_accept) return setState(() => _err = context.t('auth_accept_required'));
     setState(() => _busy = true);
     try {
+      if (isWebApp) {
+        await FirebaseAuth.instance.signInWithPopup(GoogleAuthProvider());
+        return;
+      }
       final g = await GoogleSignIn().signIn();
       if (g == null) return;
       final auth = await g.authentication;

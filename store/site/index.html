@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>زاجل – Zajel | رسالة مع حمامة إلى صديق في بلد آخر</title>
+<meta name="description" content="اكتب رسالة، وسلّمها لحمامة زاجل، وشاهدها تطير فوق كرة أرضية ثلاثية الأبعاد إلى شخص في بلد آخر. ترجمة تلقائية بـ 15 لغة.">
+<meta name="theme-color" content="#0a1230">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:title" content="زاجل – Zajel">
+<meta property="og:description" content="Send a letter with a pigeon to someone in another country. Every message is translated automatically.">
+<meta property="og:image" content="https://bawer-kalash.com/zajel/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/plex-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Plex;src:url(fonts/plex-regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/plex-semibold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/plex-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Cairo;src:url(fonts/cairo-800.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{--night:#0a1230;--night2:#111c45;--ink:#1d2747;--paper:#f6efe0;--paper2:#ece2cc;--line:#cbb994;--red:#c9303c;--blue:#2a4fb0;--gold:#f2c14e;--mute:#9aa6c8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Plex,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--night);color:#e9ecf6;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,.brand{font-family:Cairo,Plex,sans-serif;font-weight:800;letter-spacing:-.01em}
+[dir=ltr] h1,[dir=ltr] h2,[dir=ltr] .brand{font-family:Plex,system-ui,sans-serif;font-weight:700}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:linear-gradient(var(--night) 60%,#0a123000);padding:14px 0 18px}
+header .wrap{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.5rem;text-decoration:none;color:var(--paper)}
+.brand img{width:40px;height:40px;border-radius:11px}
+.sp{flex:1}
+.lang{background:none;border:1px solid #ffffff33;color:#e9ecf6;border-radius:99px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.lang:hover{border-color:var(--gold);color:var(--gold)}
+.nav a{color:var(--mute);text-decoration:none;font-size:.95rem;margin-inline-start:18px}
+.nav a:hover{color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:10px;min-height:min(640px,86vh)}
+.stars{position:absolute;inset:0;background:radial-gradient(1px 1px at 12% 30%,#fff9,transparent),radial-gradient(1px 1px at 72% 18%,#fff8,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff6,transparent),radial-gradient(1px 1px at 88% 66%,#fff9,transparent),radial-gradient(1px 1px at 25% 62%,#fff5,transparent),radial-gradient(1px 1px at 58% 44%,#fff4,transparent);pointer-events:none}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:600;font-size:.95rem;margin-bottom:10px}
+.kicker i{width:22px;height:2px;background:var(--gold);display:inline-block}
+h1{font-size:clamp(2.2rem,5.2vw,3.9rem);line-height:1.15;margin:0 0 18px;color:var(--paper)}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:1.15rem;color:#c6cde3;max-width:33em;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:16px;padding:13px 22px;font:inherit;font-weight:600;font-size:1.05rem;text-decoration:none;cursor:pointer;border:0;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 5px 0 #8e1f29}
+.btn.ghost{background:#ffffff10;color:#fff;border:1px solid #ffffff30}
+.btn svg{width:22px;height:22px;flex:none}
+.btn small{display:block;font-size:.72rem;font-weight:400;opacity:.85;line-height:1.1}
+.btn span{line-height:1.2}
+.note{color:var(--mute);font-size:.88rem;margin-top:14px}
+.globe{position:relative;aspect-ratio:1/1;width:100%;max-width:540px;justify-self:center;border-radius:32px;overflow:hidden;background:#02060f;box-shadow:0 0 0 1px #ffffff18,0 30px 80px #000a,0 0 120px #2a4fb033}
+.globe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.globe .ph{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a6fd0,#0e2a66 60%,#071338);box-shadow:0 0 80px #2a4fb055;transition:opacity .8s}
+.globe.on .ph{opacity:0}
+.chip{position:absolute;z-index:2;background:var(--paper);color:var(--ink);border-radius:99px;padding:7px 14px;font-size:.9rem;font-weight:600;box-shadow:0 6px 20px #0008;display:flex;gap:8px;align-items:center;transition:opacity .5s,transform .5s;pointer-events:none}
+.chip.a{top:8%;inset-inline-start:2%}
+.chip.b{bottom:10%;inset-inline-end:0}
+.chip.hide{opacity:0;transform:translateY(8px)}
+
+/* airmail band */
+.band{height:10px;background:repeating-linear-gradient(-45deg,var(--red) 0 18px,var(--paper) 18px 30px,var(--blue) 30px 48px,var(--paper) 48px 60px)}
+
+/* paper sections */
+.paper{background:var(--paper);color:var(--ink)}
+section{padding:84px 0}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.25;margin:0 0 12px}
+.sub{color:#5a6280;font-size:1.08rem;margin:0 0 42px;max-width:40em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{background:#fffaf0;border:1px solid var(--line);border-radius:22px;padding:26px 24px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;inset-inline-start:22px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold);font-weight:700;display:grid;place-items:center}
+.step .ic{font-size:2rem;margin:6px 0 4px}
+.step h3{margin:0 0 6px;font-size:1.2rem}
+.step p{margin:0;color:#4a5272}
+
+/* screenshots */
+.shots{display:flex;gap:22px;overflow-x:auto;padding:6px 4px 26px;scroll-snap-type:x mandatory;justify-content:center}
+.shots figure{margin:0;flex:0 0 220px;scroll-snap-align:center;text-align:center}
+.shots img{width:220px;height:auto;aspect-ratio:9/16;border-radius:26px;border:6px solid #1c2550;box-shadow:0 18px 40px #0a123040;display:block;background:#1c2550}
+.shots figcaption{margin-top:12px;font-weight:600;color:var(--ink)}
+
+/* features */
+.dark{background:var(--night2)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:#ffffff08;border:1px solid #ffffff14;border-radius:20px;padding:22px}
+.feat b{display:block;font-size:1.08rem;margin:8px 0 4px;color:var(--paper)}
+.feat p{margin:0;color:#b3bcd8;font-size:.97rem}
+.feat .ic{font-size:1.7rem}
+.dark .sub{color:#b3bcd8}
+.dark h2{color:var(--paper)}
+
+/* safety */
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.safe ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.safe li{display:flex;gap:12px;align-items:flex-start;background:#fffaf0;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.safe li span{font-size:1.3rem;line-height:1.4}
+.stamp{justify-self:center;width:min(300px,80%);aspect-ratio:1;border-radius:50%;border:3px dashed var(--red);display:grid;place-items:center;text-align:center;color:var(--red);transform:rotate(-8deg);padding:30px}
+.stamp b{font-family:Cairo,Plex,sans-serif;font-size:3.6rem;line-height:1}
+.stamp small{font-weight:600;font-size:1rem}
+
+/* final cta */
+.final{text-align:center}
+.final .cta{justify-content:center}
+.final h2{color:var(--paper)}
+
+footer{background:#070d24;color:var(--mute);padding:40px 0 50px;font-size:.92rem}
+footer .wrap{display:grid;gap:18px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{color:#c6cde3;text-decoration:none}
+footer a:hover{color:var(--gold)}
+footer .cr{font-size:.8rem;line-height:1.6;opacity:.8}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:6px}
+  .hero .globe{order:-1;max-width:360px;margin-top:4px}
+  .cta{justify-content:center}
+  .kicker{justify-content:center}
+  .lead{margin-inline:auto}
+  .steps,.feats{grid-template-columns:1fr}
+  .safe{grid-template-columns:1fr}
+  .shots{justify-content:flex-start}
+  .nav{display:none}
+  section{padding:60px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.png" alt=""><span data-k="name">زاجل</span></a>
+    <nav class="nav"><a href="#how" data-k="nav_how">كيف يعمل</a><a href="#features" data-k="nav_feat">المزايا</a><a href="#safety" data-k="nav_safe">الأمان</a></nav>
+    <div class="sp"></div>
+    <button class="lang" id="lang" type="button">English</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="stars"></div>
+  <div class="wrap">
+    <div>
+      <div class="kicker"><i></i><span data-k="kicker">صداقات عبر القارات</span></div>
+      <h1 data-k="h1" data-html>أطلق رسالة مع <em>حمامة</em>، ودعها تجد لك صديقاً في بلد آخر</h1>
+      <p class="lead" data-k="lead">اكتب رسالة، وسلّمها لحمامة زاجل، وشاهدها تطير فوق كرة أرضية ثلاثية الأبعاد إلى شخص لم تلتقِ به من قبل. كل رسالة تُترجم تلقائياً إلى لغة كل طرف.</p>
+      <div class="cta">
+        <a class="btn red" href="https://play.google.com/store/apps/details?id=app.zajel" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.3 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.8-9.8L4.3 2.2zm10.9 10.9 2.6 2.6-11 6.3 8.4-8.9zm3.9-3.9 3 1.7c.9.5.9 1.4 0 1.9l-3 1.7-2.8-2.7 2.8-2.6zM6.8 2l11 6.3-2.6 2.6L6.8 2z"/></svg>
+          <span><small data-k="get">احصل عليه من</small>Google Play</span>
+        </a>
+        <a class="btn ghost" href="app/" id="webBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+          <span data-k="web">افتحه من المتصفح</span>
+        </a>
+      </div>
+      <p class="note" data-k="note">مجاني بالكامل · 20 حمامة كل يوم · للبالغين 18+</p>
+    </div>
+    <div class="globe" id="globe">
+      <div class="ph"></div>
+      <div class="chip a hide" id="chipA"></div>
+      <div class="chip b hide" id="chipB"></div>
+    </div>
+  </div>
+</div>
+<div class="band"></div>
+
+<section class="paper" id="how">
+  <div class="wrap">
+    <h2 data-k="how_t">ثلاث خطوات فقط</h2>
+    <p class="sub" data-k="how_s">لا ملفات تعريف تتصفحها ولا إعجابات. رسالة صادقة، وحمامة، وصدفة جميلة.</p>
+    <div class="steps">
+      <div class="step"><div class="ic">✍️</div><h3 data-k="s1_t">اكتب رسالتك</h3><p data-k="s1_p">عرّف بنفسك، أو اسأل سؤالاً، أو شارك شيئاً تحبه. اختر بلداً معيناً أو دع الحمامة تختار.</p></div>
+      <div class="step"><div class="ic">🕊️</div><h3 data-k="s2_t">أطلق الزاجل</h3><p data-k="s2_p">شاهد حمامتك تحلّق فوق الكرة الأرضية حتى تهبط عند شخص حقيقي في مدينة أخرى.</p></div>
+      <div class="step"><div class="ic">💬</div><h3 data-k="s3_t">تحادثا بلغتكما</h3><p data-k="s3_p">إذا ردّ عليك تبدأ المحادثة، وكلٌّ منكما يقرأ بلغته. صور ورسائل صوتية ومكالمات.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" style="padding-top:0">
+  <div class="wrap">
+    <div class="shots">
+      <figure><img src="img/s1.webp" alt="" loading="lazy" width="220" height="391"><figcaption data-k="c1">أطلق حمامتك</figcaption></figure>
+      <figure><img src="img/s2.webp" alt="" loading="lazy" width="220" height="391"><figcaption data-k="c2">رسائل وصلتك</figcaption></figure>
+      <figure><img src="img/s3.webp" alt="" loading="lazy" width="220" height="391"><figcaption data-k="c3">محادثة مترجمة</figcaption></figure>
+      <figure><img src="img/s4.webp" alt="" loading="lazy" width="220" height="391"><figcaption data-k="c4">جواز زاجل</figcaption></figure>
+    </div>
+  </div>
+</section>
+<div class="band"></div>
+
+<section class="dark" id="features">
+  <div class="wrap">
+    <h2 data-k="f_t">كل ما تحتاجه لتتعرّف على العالم</h2>
+    <p class="sub" data-k="f_s">صُمّم زاجل ليكون دافئاً وبسيطاً وآمناً.</p>
+    <div class="feats">
+      <div class="feat"><div class="ic">🌍</div><b data-k="f1_t">كرة أرضية ثلاثية الأبعاد</b><p data-k="f1_p">تابع رحلة حمامتك لحظة بلحظة، مع أصوات الطيران والهبوط.</p></div>
+      <div class="feat"><div class="ic">🈯</div><b data-k="f2_t">ترجمة بـ 15 لغة</b><p data-k="f2_p">كل رسالة تصل بلغة قارئها، والنص الأصلي على بُعد لمسة.</p></div>
+      <div class="feat"><div class="ic">📞</div><b data-k="f3_t">مكالمات صوت وفيديو</b><p data-k="f3_p">عندما تتعرّفان أكثر، تحدّثا وجهاً لوجه.</p></div>
+      <div class="feat"><div class="ic">🛂</div><b data-k="f4_t">جواز زاجل</b><p data-k="f4_p">أختام الدول التي وصلتها، والكيلومترات التي طرتها، والإنجازات.</p></div>
+      <div class="feat"><div class="ic">📍</div><b data-k="f5_t">خصوصيتك أولاً</b><p data-k="f5_p">تظهر مدينتك فقط، ولا يظهر موقعك الدقيق أبداً.</p></div>
+      <div class="feat"><div class="ic">🎁</div><b data-k="f6_t">مجاني بالكامل</b><p data-k="f6_p">حتى 20 حمامة كل يوم، دون إعلانات تزعجك.</p></div>
+    </div>
+  </div>
+</section>
+<div class="band"></div>
+
+<section class="paper" id="safety">
+  <div class="wrap safe">
+    <div>
+      <h2 data-k="sf_t">آمن ومحترم</h2>
+      <p class="sub" data-k="sf_s">مجتمع زاجل مبني على الاحترام. فريقنا يراجع البلاغات ويتخذ الإجراء بسرعة.</p>
+      <ul>
+        <li><span>🔞</span><div data-k="sf1">للبالغين من عمر 18 سنة فما فوق فقط.</div></li>
+        <li><span>🚩</span><div data-k="sf2">إبلاغ وحظر بلمسة واحدة في أي محادثة.</div></li>
+        <li><span>🔗</span><div data-k="sf3">منع الروابط وأرقام الهواتف في الرسائل الأولى.</div></li>
+        <li><span>🔒</span><div data-k="sf4">قفل التطبيق برمز أو بصمة، وحذف حسابك متى شئت.</div></li>
+      </ul>
+    </div>
+    <div class="stamp"><div><b dir="ltr">18+</b><br><small data-k="stamp">بريد جوي · زاجل</small></div></div>
+  </div>
+</section>
+
+<section class="dark final">
+  <div class="wrap">
+    <h2 data-k="end_t">حمامتك الأولى بانتظارك</h2>
+    <p class="sub" style="margin-inline:auto" data-k="end_s">من يدري أين ستهبط؟</p>
+    <div class="cta">
+      <a class="btn red" href="https://play.google.com/store/apps/details?id=app.zajel" rel="noopener"><span><small data-k="get">احصل عليه من</small>Google Play</span></a>
+      <a class="btn ghost" href="app/"><span data-k="web">افتحه من المتصفح</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="privacy.html" data-k="l_priv">سياسة الخصوصية</a>
+      <a href="terms.html" data-k="l_terms">شروط الاستخدام</a>
+      <a href="child-safety.html" data-k="l_child">معايير سلامة الأطفال</a>
+      <a href="delete-account.html" data-k="l_del">حذف الحساب</a>
+      <a href="mailto:info@miran-iq.com" data-k="l_mail">تواصل معنا</a>
+    </nav>
+    <div>© 2026 Zajel · Delberin</div>
+    <div class="cr" data-k="credits">نماذج الحمام ثلاثية الأبعاد: «Pigeon» من kenchoo، و«Mourning Dove - in Flight» من Oregon State University | Ecampus (Sketchfab)، بترخيص CC BY 4.0، مع تغيير الألوان. الكرة الأرضية: three.js (MIT)، وبيانات الخرائط من Natural Earth. الخطوط: IBM Plex Sans Arabic وCairo (OFL).</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var EN = {
+    name: 'Zajel', nav_how: 'How it works', nav_feat: 'Features', nav_safe: 'Safety',
+    kicker: 'Friendships across continents',
+    h1: 'Send a letter with a <em>pigeon</em> and let it find you a friend abroad',
+    lead: 'Write a letter, hand it to a Zajel pigeon, and watch it fly over a 3D globe to someone you have never met. Every message is translated into each person’s language.',
+    get: 'Get it on', web: 'Open in your browser', note: 'Completely free · 20 pigeons a day · Adults 18+',
+    how_t: 'Just three steps', how_s: 'No profiles to swipe, no likes. An honest letter, a pigeon, and a happy accident.',
+    s1_t: 'Write your letter', s1_p: 'Introduce yourself, ask a question or share something you love. Pick a country, or let the pigeon choose.',
+    s2_t: 'Release the pigeon', s2_p: 'Watch it fly across the globe until it lands with a real person in another city.',
+    s3_t: 'Talk in your own language', s3_p: 'If they reply, the chat begins and each of you reads in your own language. Photos, voice notes and calls.',
+    c1: 'Release your pigeon', c2: 'Letters that reached you', c3: 'A translated chat', c4: 'Zajel passport',
+    f_t: 'Everything you need to meet the world', f_s: 'Zajel is built to be warm, simple and safe.',
+    f1_t: 'A 3D globe', f1_p: 'Follow your pigeon’s journey live, with take-off and landing sounds.',
+    f2_t: '15 languages', f2_p: 'Every message arrives in its reader’s language; the original is one tap away.',
+    f3_t: 'Voice and video calls', f3_p: 'When you get to know each other, talk face to face.',
+    f4_t: 'Zajel passport', f4_p: 'Stamps from the countries you reached, kilometres flown and achievements.',
+    f5_t: 'Privacy first', f5_p: 'Only your city is shown, never your exact location.',
+    f6_t: 'Completely free', f6_p: 'Up to 20 pigeons a day, with no annoying ads.',
+    sf_t: 'Safe and respectful', sf_s: 'The Zajel community is built on respect. Our team reviews reports and acts quickly.',
+    sf1: 'For adults aged 18 and over only.', sf2: 'Report and block with one tap in any chat.',
+    sf3: 'Links and phone numbers are blocked in first messages.', sf4: 'Lock the app with a PIN or fingerprint, and delete your account any time.',
+    stamp: 'Air mail · Zajel', end_t: 'Your first pigeon is waiting', end_s: 'Who knows where it will land?',
+    l_priv: 'Privacy policy', l_terms: 'Terms of use', l_child: 'Child safety standards', l_del: 'Delete account', l_mail: 'Contact us',
+    credits: '3D pigeon models: “Pigeon” by kenchoo and “Mourning Dove - in Flight” by Oregon State University | Ecampus (Sketchfab), licensed under CC BY 4.0, colours changed. Globe: three.js (MIT); map data: Natural Earth. Fonts: IBM Plex Sans Arabic and Cairo (OFL).'
+  };
+  var AR = {};
+  var els = document.querySelectorAll('[data-k]');
+  els.forEach(function (e) { AR[e.dataset.k] = e.innerHTML; });
+  var lang = 'ar';
+  try { lang = (location.search.match(/lang=(ar|en)/) || [])[1] || localStorage.getItem('zl') || (/^ar|^ku|^fa/.test(navigator.language) ? 'ar' : 'en'); } catch (e) {}
+  var btn = document.getElementById('lang');
+  function apply(l) {
+    lang = l; var d = l === 'ar' ? AR : EN;
+    document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    els.forEach(function (e) { var v = d[e.dataset.k]; if (v != null) e.innerHTML = v; });
+    btn.textContent = l === 'ar' ? 'English' : 'العربية';
+    document.title = l === 'ar' ? 'زاجل – Zajel | رسالة مع حمامة إلى صديق في بلد آخر' : 'Zajel – a letter with a pigeon to a friend abroad';
+    try { localStorage.setItem('zl', l); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { apply(lang === 'ar' ? 'en' : 'ar'); });
+  if (lang !== 'ar') apply('en');
+
+  // live 3D globe from the app, with demo pigeons flying between cities
+  var C = [
+    ['أربيل', 'Erbil', 36.19, 44.01], ['ليون', 'Lyon', 45.76, 4.84], ['طوكيو', 'Tokyo', 35.68, 139.69],
+    ['ساو باولو', 'São Paulo', -23.55, -46.63], ['القاهرة', 'Cairo', 30.04, 31.24], ['برلين', 'Berlin', 52.52, 13.40],
+    ['تورنتو', 'Toronto', 43.65, -79.38], ['مومباي', 'Mumbai', 19.08, 72.88], ['إسطنبول', 'Istanbul', 41.01, 28.98],
+    ['مدريد', 'Madrid', 40.42, -3.70], ['سيدني', 'Sydney', -33.87, 151.21], ['الدار البيضاء', 'Casablanca', 33.57, -7.59]
+  ];
+  var box = document.getElementById('globe'), fr, n = 0, landed = [], flight = null;
+  var chipA = document.getElementById('chipA'), chipB = document.getElementById('chipB');
+  function nm(c) { return lang === 'ar' ? c[0] : c[1]; }
+  function km(a, b) {
+    var r = Math.PI / 180, x = Math.sin((b[2] - a[2]) * r / 2), y = Math.sin((b[3] - a[3]) * r / 2);
+    return Math.round(12742 * Math.asin(Math.sqrt(x * x + Math.cos(a[2] * r) * Math.cos(b[2] * r) * y * y)));
+  }
+  function push() {
+    var w = fr && fr.contentWindow; if (!w || !w.zajel) return;
+    var home = flight ? flight.a : C[0];
+    w.zajel.set({ home: { lat: home[2], lon: home[3], label: nm(home) }, effects: 'full', color: 'white',
+      flights: flight ? [{ id: 'f' + flight.id, from: { lat: flight.a[2], lon: flight.a[3] }, to: { lat: flight.b[2], lon: flight.b[3], city: nm(flight.b) }, reveal: true, km: km(flight.a, flight.b), t0: flight.t0, t1: flight.t1 }] : [],
+      landed: landed.map(function (l) { return { id: 'l' + l.id, lat: l.b[2], lon: l.b[3], label: nm(l.b), t: l.t }; }) });
+  }
+  function next() {
+    var a = C[n % C.length], b = C[(n * 5 + 3) % C.length]; if (a === b) b = C[(n + 1) % C.length];
+    var now = Date.now(); flight = { id: n, a: a, b: b, t0: now, t1: now + 9000 }; n++;
+    chipA.innerHTML = '🕊️ ' + nm(a) + ' ← ' + nm(b); if (lang !== 'ar') chipA.innerHTML = '🕊️ ' + nm(a) + ' → ' + nm(b);
+    chipA.classList.remove('hide'); chipB.classList.add('hide');
+    push();
+    setTimeout(function () {
+      landed.push({ id: flight.id, b: flight.b, t: Date.now() }); if (landed.length > 4) landed.shift();
+      chipB.innerHTML = (lang === 'ar' ? 'هبطت في ' : 'Landed in ') + nm(flight.b) + ' · ' + km(flight.a, flight.b).toLocaleString(lang === 'ar' ? 'ar' : 'en') + (lang === 'ar' ? ' كم' : ' km');
+      chipB.classList.remove('hide'); chipA.classList.add('hide');
+      flight = null; push();
+      setTimeout(next, 3500);
+    }, 9200);
+  }
+  function load() {
+    fr = document.createElement('iframe');
+    fr.src = 'globe/globe.html'; fr.title = 'Zajel globe'; fr.setAttribute('scrolling', 'no');
+    fr.onload = function () { box.classList.add('on'); setTimeout(next, 600); };
+    box.appendChild(fr);
+  }
+  if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 }); else setTimeout(load, 400);
+})();
+</script>
+</body>
+</html>

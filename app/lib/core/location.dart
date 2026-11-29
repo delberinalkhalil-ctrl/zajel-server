@@ -1,7 +1,11 @@
+import 'dart:convert';
+
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
 
 import 'models.dart';
+import 'plat.dart';
 
 class Place {
   Place(this.loc, this.city, this.country);
@@ -21,6 +25,17 @@ Future<Place?> currentPlace(String lang) async {
       locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 20)),
     );
     var city = '', cc = '';
+    if (isWebApp) {
+      // No geocoder in the browser: a free client-side lookup gives the city and country.
+      try {
+        final u = Uri.https('api.bigdatacloud.net', '/data/reverse-geocode-client',
+            {'latitude': '${pos.latitude}', 'longitude': '${pos.longitude}', 'localityLanguage': lang});
+        final j = jsonDecode(utf8.decode((await http.get(u).timeout(const Duration(seconds: 10))).bodyBytes)) as Map<String, dynamic>;
+        city = ['${j['city'] ?? ''}', '${j['locality'] ?? ''}', '${j['principalSubdivision'] ?? ''}'].firstWhere((e) => e.isNotEmpty, orElse: () => '');
+        cc = '${j['countryCode'] ?? ''}'.toUpperCase();
+      } catch (_) {}
+      return Place(LatLon(pos.latitude, pos.longitude), city, cc);
+    }
     try {
       await setLocaleIdentifier(lang);
       final pm = await placemarkFromCoordinates(pos.latitude, pos.longitude);

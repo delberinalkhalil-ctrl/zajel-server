@@ -448,5 +448,7 @@
  "gift_title": "Ein Geschenk vom Zajel-Team 🎁",
  "gift_pigeons": "{n} zusätzliche Tauben, nach den kostenlosen des Tages",
  "gift_vip": "VIP für {n} Tage",
- "gift_points": "{n} Punkte"
+ "gift_points": "{n} Punkte",
+ "web_calls": "Sprach- und Videoanrufe gibt es in der Zajel-App für Android.",
+ "web_store": "Käufe sind in der Zajel-App für Android über Google Play möglich."
 }

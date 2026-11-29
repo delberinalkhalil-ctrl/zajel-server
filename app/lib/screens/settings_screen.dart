@@ -11,6 +11,7 @@ import '../core/config.dart';
 import '../core/i18n.dart';
 import '../core/lock.dart';
 import '../core/models.dart';
+import '../core/plat.dart';
 import '../core/push.dart';
 import '../core/session.dart';
 import '../widgets/common.dart';
@@ -116,7 +117,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     await Push.stop();
     await LockService.instance.reset();
     try {
-      await GoogleSignIn().signOut();
+      if (!isWebApp) await GoogleSignIn().signOut();
     } catch (_) {}
     await FirebaseAuth.instance.signOut();
   }
@@ -128,7 +129,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       await Api.call('deleteAccount');
       await LockService.instance.reset();
       try {
-        await GoogleSignIn().signOut();
+        if (!isWebApp) await GoogleSignIn().signOut();
       } catch (_) {}
       await FirebaseAuth.instance.signOut();
     } catch (e) {

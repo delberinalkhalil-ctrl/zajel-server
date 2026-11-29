@@ -467,3 +467,9 @@ T.update({
 "gift_vip": "VIP ji bo {n} rojan",
 "gift_points": "{n} xal",
 })
+
+# web version
+T.update({
+"web_calls": "Bangên deng û vîdyoyê di sepana Zajel ya Android de hene.",
+"web_store": "Kirîn di sepana Zajel ya Android de bi Google Play heye.",
+})
