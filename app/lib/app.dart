@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'core/app_state.dart';
 import 'core/i18n.dart';
 import 'core/lock.dart';
+import 'core/plat.dart';
 import 'core/session.dart';
 import 'screens/auth_screen.dart';
 import 'screens/home_shell.dart';
@@ -35,7 +36,7 @@ class ZajelApp extends StatelessWidget {
         }
         return const Locale('en');
       },
-      builder: (context, child) => _LockGate(child: child ?? const SizedBox()),
+      builder: (context, child) => _WebFrame(child: _LockGate(child: child ?? const SizedBox())),
       home: const _AuthGate(),
     );
   }
@@ -124,4 +125,32 @@ class _Banned extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// On a wide browser window the web version keeps a phone-width column in the middle of a night sky.
+class _WebFrame extends StatelessWidget {
+  const _WebFrame({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    if (!isWebApp || mq.size.width <= 560) return child;
+    const w = 460.0;
+    return ColoredBox(
+      color: const Color(0xFF060B22),
+      child: Center(
+        child: Container(
+          width: w,
+          margin: const EdgeInsets.symmetric(vertical: 16),
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
+            boxShadow: const [BoxShadow(color: Color(0x80000000), blurRadius: 40, offset: Offset(0, 18))],
+            border: Border.all(color: const Color(0x22FFFFFF)),
+          ),
+          child: MediaQuery(data: mq.copyWith(size: Size(w, mq.size.height - 32)), child: child),
+        ),
+      ),
+    );
+  }
 }

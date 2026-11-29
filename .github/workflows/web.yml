@@ -35,7 +35,7 @@ jobs:
           node shot.mjs http://localhost:8080/zajel/app/ /tmp/m.jpg 390 844
           node shot.mjs http://localhost:8080/zajel/app/ /tmp/d.jpg 1280 800
           ls -la /tmp/*.jpg
-          for f in /tmp/m.jpg /tmp/d.jpg; do base64 -w0 $f | fold -w 30000 | sed "s/^/IMG $(basename $f) /"; done
+          for f in /tmp/m.jpg /tmp/d.jpg; do base64 -w0 $f | fold -w 30000 | sed "s/^/IMG $(basename $f) /"; echo; done
       - uses: actions/upload-artifact@v4
         with:
           name: zajel-web
