@@ -112,6 +112,10 @@ class _AuthScreenState extends State<AuthScreen> {
           child: AutofillGroup(
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               SegmentedButton<bool>(
+                // this screen is dark, so the tab that is not chosen needs light text
+                style: ButtonStyle(
+                  foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? kParchment : Colors.white70),
+                ),
                 segments: [ButtonSegment(value: true, label: Text(context.t('auth_new'))), ButtonSegment(value: false, label: Text(context.t('auth_signin')))],
                 selected: {_signUp},
                 onSelectionChanged: (s) => setState(() {
