@@ -8,5 +8,5 @@ p.on('pageerror', e => console.log('PAGEERR', e.message));
 p.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text().slice(0, 300)); });
 await p.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
 await new Promise(r => setTimeout(r, 9000));
-await p.screenshot({ path: out });
+await p.screenshot({ path: out, type: 'jpeg', quality: 70 });
 await b.close();
