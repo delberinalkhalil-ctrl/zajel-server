@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <base href="/zajel/app/">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="زاجل – أرسل رسالة مع حمامة إلى شخص في بلد آخر. Zajel – send a letter with a pigeon.">
+  <meta name="theme-color" content="#0a1230">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Zajel">
+  <meta name="google-play-app" content="app-id=app.zajel">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>زاجل – Zajel</title>
+  <style>
+    html,body{margin:0;height:100%;background:#0a1230}
+    #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#f6efe0;font:600 18px system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;transition:opacity .4s}
+    #splash img{width:96px;height:96px;border-radius:24px;animation:float 2.4s ease-in-out infinite}
+    #splash i{display:block;width:120px;height:4px;border-radius:2px;background:linear-gradient(90deg,#c9303c,#f2c14e,#2a4fb0);background-size:200% 100%;animation:bar 1.2s linear infinite}
+    @keyframes float{50%{transform:translateY(-8px)}}
+    @keyframes bar{to{background-position:-200% 0}}
+  </style>
+</head>
+<body>
+  <div id="splash"><img src="icons/Icon-192.png" alt=""><span>زاجل · Zajel</span><i></i></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (s) { s.style.opacity = '0'; setTimeout(function () { s.remove(); }, 450); }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
