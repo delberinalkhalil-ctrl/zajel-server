@@ -1,0 +1,7 @@
+# Web version: always check for a newer build, so updates reach people straight away.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|json|wasm|mjs)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+AddType application/wasm .wasm

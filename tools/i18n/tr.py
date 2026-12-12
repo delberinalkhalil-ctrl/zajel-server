@@ -421,3 +421,55 @@ T.update({
 "challenge_done": "Görev tamam! 🎉",
 "did_you_know": "Biliyor muydun?",
 })
+
+# 3D pigeons
+T.update({
+"pigeon_color": "Güvercinimin rengi",
+"color_white": "Beyaz",
+"color_black": "Siyah",
+"color_blue": "Mavi",
+"color_gold": "Altın",
+"credits": "Emeği geçenler",
+"credits_body": "3D pigeon models:\n• Standing pigeon: \"Pigeon\" by kenchoo, based on \"Pigeon #1\" by ₦₥₵ ฿₵ (Sketchfab), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Colours changed for Zajel.\n• Flying dove: \"Mourning Dove - in Flight\" by Oregon State University | Ecampus (Sketchfab), licensed under CC BY 4.0. Colours changed for Zajel.\n3D globe: three.js (MIT). Map data: Natural Earth (public domain).",
+})
+
+# onboarding and moments
+T.update({
+"onb_1_t": "Bir mektup yaz, güvercin arkadaşını seçsin",
+"onb_1_b": "Mektubun dünyanın bir yerindeki tanımadığın birine uçar. Yakalarsa aranızda bir sohbet başlar.",
+"onb_2_t": "Her mektup okuyanın dilinde ulaşır",
+"onb_2_b": "Mektuplar ve sohbetler otomatik çevrilir: sen kendi dilinde yazarsın, o kendi dilinde okur.",
+"onb_3_t": "Kontrol sende",
+"onb_3_b": "Kimse numaranı veya e-postanı görmez. İstediğin zaman engelleyip şikâyet edebilirsin; şikâyetler incelenir.",
+"onb_next": "İleri",
+"onb_start": "Hemen başla",
+"onb_skip": "Geç",
+"sent_anim": "Mektubun yola çıktı!",
+"time_left": "Başkasına uçmadan önce {h} saat kaldı",
+"landed_toast": "Yanına yeni bir güvercin kondu",
+})
+
+# team chat, delete chat, gifts
+T.update({
+"delete": "Sil",
+"delete_chat": "Sohbeti sil",
+"delete_chat_q": "{name} ile sohbet silinsin mi?",
+"delete_chat_body": "Sohbet ve mesajları senden kaybolur. Karşı taraf tekrar yazarsa, sohbet yalnızca yeni mesajlarla geri gelir.",
+"chat_deleted": "Sohbet silindi",
+"team_chat": "Zajel ekibi",
+"team_chat_sub": "Sorular, sorunlar ve öneriler",
+"team_chat_hint": "Senin dilinde yanıt veririz",
+"team_chat_empty": "Bize her türlü soru, sorun veya öneriyi yaz; Zajel ekibi burada senin dilinde yanıt verir.",
+"team_chat_write": "Zajel ekibine yaz",
+"gift_left": "+{n} hediye",
+"gift_title": "Zajel ekibinden bir hediye 🎁",
+"gift_pigeons": "Günün ücretsizlerinden sonra kullanılan {n} ek güvercin",
+"gift_vip": "{n} gün VIP",
+"gift_points": "{n} puan",
+})
+
+# web version
+T.update({
+"web_calls": "Sesli ve görüntülü aramalar Zajel Android uygulamasında kullanılabilir.",
+"web_store": "Satın almalar Google Play üzerinden Zajel Android uygulamasında yapılabilir.",
+})

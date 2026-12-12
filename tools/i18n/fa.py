@@ -421,3 +421,55 @@ T.update({
 "challenge_done": "چالش کامل شد! 🎉",
 "did_you_know": "می‌دانستی؟",
 })
+
+# 3D pigeons
+T.update({
+"pigeon_color": "رنگ کبوتر من",
+"color_white": "سفید",
+"color_black": "سیاه",
+"color_blue": "آبی",
+"color_gold": "طلایی",
+"credits": "اعتبارها",
+"credits_body": "3D pigeon models:\n• Standing pigeon: \"Pigeon\" by kenchoo, based on \"Pigeon #1\" by ₦₥₵ ฿₵ (Sketchfab), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Colours changed for Zajel.\n• Flying dove: \"Mourning Dove - in Flight\" by Oregon State University | Ecampus (Sketchfab), licensed under CC BY 4.0. Colours changed for Zajel.\n3D globe: three.js (MIT). Map data: Natural Earth (public domain).",
+})
+
+# onboarding and moments
+T.update({
+"onb_1_t": "نامه‌ای بنویس و بگذار کبوتر دوستت را انتخاب کند",
+"onb_1_b": "نامه‌ات به سوی کسی که نمی‌شناسی، جایی در دنیا پرواز می‌کند. اگر آن را بگیرد، گفتگویتان آغاز می‌شود.",
+"onb_2_t": "هر نامه به زبان خواننده‌اش می‌رسد",
+"onb_2_b": "نامه‌ها و گفتگوها خودکار ترجمه می‌شوند: تو به زبان خودت می‌نویسی و او به زبان خودش می‌خواند.",
+"onb_3_t": "اختیار با توست",
+"onb_3_b": "هیچ‌کس شماره یا ایمیلت را نمی‌بیند. هر زمان می‌توانی مسدود یا گزارش کنی و گزارش‌ها بررسی می‌شوند.",
+"onb_next": "بعدی",
+"onb_start": "شروع کن",
+"onb_skip": "رد شدن",
+"sent_anim": "نامه‌ات در راه است!",
+"time_left": "{h} ساعت مانده تا پیش کس دیگری پرواز کند",
+"landed_toast": "کبوتر تازه‌ای پیشت نشست",
+})
+
+# team chat, delete chat, gifts
+T.update({
+"delete": "حذف",
+"delete_chat": "حذف گفتگو",
+"delete_chat_q": "گفتگو با {name} حذف شود؟",
+"delete_chat_body": "گفتگو و پیام‌هایش از پیش تو حذف می‌شود. اگر دوباره بنویسد، گفتگو فقط با پیام‌های تازه برمی‌گردد.",
+"chat_deleted": "گفتگو حذف شد",
+"team_chat": "تیم زاجل",
+"team_chat_sub": "پرسش‌ها، مشکلات و پیشنهادها",
+"team_chat_hint": "به زبان خودت پاسخ می‌دهیم",
+"team_chat_empty": "هر پرسش، مشکل یا پیشنهادی داری برای ما بنویس؛ تیم زاجل همین‌جا به زبان تو پاسخ می‌دهد.",
+"team_chat_write": "به تیم زاجل بنویس",
+"gift_left": "+{n} هدیه",
+"gift_title": "هدیه‌ای از تیم زاجل 🎁",
+"gift_pigeons": "{n} کبوتر اضافه، پس از کبوترهای رایگان امروز",
+"gift_vip": "VIP برای {n} روز",
+"gift_points": "{n} امتیاز",
+})
+
+# web version
+T.update({
+"web_calls": "تماس صوتی و تصویری در اپ زاجل برای اندروید در دسترس است.",
+"web_store": "خرید از طریق Google Play در اپ زاجل برای اندروید در دسترس است.",
+})

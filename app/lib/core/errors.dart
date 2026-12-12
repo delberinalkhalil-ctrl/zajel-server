@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
 import 'api.dart';
+import 'plat.dart';
 
 /// Sends crashes and unexpected errors to the server (admin page → errors). At most a few per minute,
 /// never the same message twice in a row, and never while signed out.
@@ -42,7 +42,7 @@ class ErrorReporter {
       'msg': msg.length > 500 ? msg.substring(0, 500) : msg,
       'stack': (stack?.toString() ?? '').split('\n').take(25).join('\n'),
       'ver': build,
-      'os': Platform.operatingSystemVersion.length > 40 ? Platform.operatingSystemVersion.substring(0, 40) : Platform.operatingSystemVersion,
+      'os': osName(),
     }).then((_) {}, onError: (_) {}));
   }
 }

@@ -9,6 +9,7 @@ import '../core/models.dart';
 import '../core/occasions.dart';
 import '../core/session.dart';
 import '../widgets/common.dart';
+import '../widgets/send_animation.dart';
 import '../widgets/globe_view.dart';
 
 /// Write a letter, choose where and how fast, and watch the pigeon fly on the 3D globe.
@@ -77,6 +78,8 @@ class _SkyScreenState extends State<SkyScreen> {
       _text.clear();
       if (!mounted) return;
       FocusScope.of(context).unfocus();
+      if (me.effects != 'off') await playSendAnimation(context);
+      if (!mounted) return;
       _scroll.animateTo(0, duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
       showInfo(context, r['status'] == 'waiting' ? context.t('sent_waiting') : context.t(Cfg.storeEnabled ? 'sent_flying' : 'sent_flying_free', {'cost': r['charged'] ?? 0}));
     } catch (e) {
@@ -156,6 +159,7 @@ class _SkyScreenState extends State<SkyScreen> {
                   flights: flights,
                   landed: landed,
                   effects: me.effects,
+                  color: me.pigeonColor,
                 ),
               ),
               if (inAir.isNotEmpty && inAir.first.status == 'flying')
@@ -192,9 +196,12 @@ class _SkyScreenState extends State<SkyScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(color: kParchmentDark, borderRadius: BorderRadius.circular(99)),
                           child: Text(
-                            !Cfg.storeEnabled
-                                ? context.t('free_left_free', {'n': me.freeToday, 'max': Cfg.freeModeDailyPigeons})
-                                : me.vip ? context.t('vip_unlimited') : context.t('free_left', {'n': me.freeToday, 'max': Cfg.freePerDay, 'cost': Cfg.costExtra}),
+                            [
+                              !Cfg.storeEnabled
+                                  ? context.t('free_left_free', {'n': me.freeToday, 'max': Cfg.freeModeDailyPigeons})
+                                  : me.vip ? context.t('vip_unlimited') : context.t('free_left', {'n': me.freeToday, 'max': Cfg.freePerDay, 'cost': Cfg.costExtra}),
+                              if (me.giftPigeons > 0 && !me.vip) context.t('gift_left', {'n': me.giftPigeons}),
+                            ].join(' · '),
                             maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
                             style: const TextStyle(fontSize: 11, color: kInkSoft),
                           ),

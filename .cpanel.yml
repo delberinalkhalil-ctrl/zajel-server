@@ -12,3 +12,7 @@ deployment:
     - /bin/mkdir -p /home/miraauku/bawer-kalash.com/zajel/admin
     - /bin/cp store/admin/index.html /home/miraauku/bawer-kalash.com/zajel/admin/
     - /bin/cp store/privacy.html store/terms.html store/delete-account.html store/child-safety.html /home/miraauku/bawer-kalash.com/zajel/
+    - /bin/cp -r store/site/index.html store/site/img store/site/fonts /home/miraauku/bawer-kalash.com/zajel/
+    - /bin/mkdir -p /home/miraauku/bawer-kalash.com/zajel/globe
+    - /bin/cp -r app/assets/globe/. /home/miraauku/bawer-kalash.com/zajel/globe/
+    - /bin/bash -c 'if [ -d webapp ]; then /bin/mkdir -p /home/miraauku/bawer-kalash.com/zajel/app && /bin/cp -r webapp/. /home/miraauku/bawer-kalash.com/zajel/app/ && /bin/cp store/site/app.htaccess /home/miraauku/bawer-kalash.com/zajel/app/.htaccess; fi'

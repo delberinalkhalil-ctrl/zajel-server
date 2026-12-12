@@ -51,6 +51,9 @@ class Me {
   LatLon get loc => LatLon.from(d['loc']) ?? const LatLon(0, 0);
   int get points => (d['points'] as num?)?.toInt() ?? 0;
   DateTime? get vipUntil => _ts(d['vipUntil']);
+  DateTime? get createdAt => _ts(d['createdAt']);
+  /// Extra pigeons given by the Zajel team, used after the daily free ones.
+  int get giftPigeons => (d['giftPigeons'] as num?)?.toInt() ?? 0;
   bool get vip => vipUntil != null && vipUntil!.isAfter(DateTime.now());
   int get freeToday =>
       _s(d['freeDate']) == todayUtc() ? ((d['freeLeft'] as num?)?.toInt() ?? 0) : (Cfg.storeEnabled ? Cfg.freePerDay : Cfg.freeModeDailyPigeons);
@@ -62,6 +65,11 @@ class Me {
   String get calls => settings['calls'] is String ? settings['calls'] as String : 'all';
   /// Globe animation level: full, light (fewer particles, no clouds) or off (still picture).
   String get effects => settings['effects'] is String ? settings['effects'] as String : 'full';
+  /// Colour of my 3D pigeon (white, black, blue, gold). Gold only while VIP.
+  String get pigeonColor {
+    final c = settings['pigeonColor'] is String ? settings['pigeonColor'] as String : 'white';
+    return c == 'gold' && !vip ? 'white' : c;
+  }
   /// Optional, private: used only to match pigeons when [genderMatch] is on.
   String get gender => _s(d['gender']);
   bool get genderMatch => d['genderMatch'] == true;
@@ -140,6 +148,10 @@ class ChatInfo {
 
   List<String> get members => (d['members'] as List?)?.map((e) => e.toString()).toList() ?? const [];
   String other(String me) => members.firstWhere((m) => m != me, orElse: () => '');
+  /// I deleted this conversation (it comes back when a new message arrives).
+  bool hiddenFor(String me) => (d['hiddenFor'] as List?)?.contains(me) ?? false;
+  /// Messages up to this time were deleted on my side.
+  DateTime? clearedAt(String me) => _ts((d['clearedAt'] as Map?)?[me]);
   int unread(String uid) => ((d['unread'] as Map?)?[uid] as num?)?.toInt() ?? 0;
   DateTime? readAt(String uid) => _ts((d['readAt'] as Map?)?[uid]);
   DateTime? deliveredAt(String uid) => _ts((d['deliveredAt'] as Map?)?[uid]);
@@ -234,4 +246,17 @@ class Countries {
   }
 
   static List<Country> sorted(String lang) => [...all]..sort((a, b) => a.name(lang).compareTo(b.name(lang)));
+}
+
+
+/// One message in the conversation with the Zajel team.
+class SupportMsg {
+  SupportMsg(this.id, this.d);
+  final String id;
+  final Map<String, dynamic> d;
+  bool get mine => d['from'] == 'user';
+  String get text => _s(d['text']);
+  Map<String, String> get tr => (d['tr'] as Map?)?.map((k, v) => MapEntry('$k', '$v')) ?? const {};
+  String textFor(String lang) => tr[lang] ?? text;
+  DateTime? get at => _ts(d['at']);
 }

@@ -421,3 +421,55 @@ T.update({
 "challenge_done": "Sfida completata! 🎉",
 "did_you_know": "Lo sapevi?",
 })
+
+# 3D pigeons
+T.update({
+"pigeon_color": "Colore del mio piccione",
+"color_white": "Bianco",
+"color_black": "Nero",
+"color_blue": "Blu",
+"color_gold": "Oro",
+"credits": "Crediti",
+"credits_body": "3D pigeon models:\n• Standing pigeon: \"Pigeon\" by kenchoo, based on \"Pigeon #1\" by ₦₥₵ ฿₵ (Sketchfab), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Colours changed for Zajel.\n• Flying dove: \"Mourning Dove - in Flight\" by Oregon State University | Ecampus (Sketchfab), licensed under CC BY 4.0. Colours changed for Zajel.\n3D globe: three.js (MIT). Map data: Natural Earth (public domain).",
+})
+
+# onboarding and moments
+T.update({
+"onb_1_t": "Scrivi una lettera e lascia che il piccione scelga il tuo amico",
+"onb_1_b": "La tua lettera vola da qualcuno che non conosci, da qualche parte nel mondo. Se la prende, inizia una conversazione.",
+"onb_2_t": "Ogni lettera arriva nella lingua di chi la legge",
+"onb_2_b": "Lettere e chat vengono tradotte automaticamente: scrivi nella tua lingua e l’altro legge nella sua.",
+"onb_3_t": "Decidi tu",
+"onb_3_b": "Nessuno vede il tuo numero o la tua email. Puoi bloccare e segnalare in qualsiasi momento; le segnalazioni vengono esaminate.",
+"onb_next": "Avanti",
+"onb_start": "Inizia ora",
+"onb_skip": "Salta",
+"sent_anim": "La tua lettera è partita!",
+"time_left": "Mancano {h} h prima che voli da un altro",
+"landed_toast": "Un nuovo piccione è atterrato da te",
+})
+
+# team chat, delete chat, gifts
+T.update({
+"delete": "Elimina",
+"delete_chat": "Elimina conversazione",
+"delete_chat_q": "Eliminare la conversazione con {name}?",
+"delete_chat_body": "La conversazione e i messaggi spariranno per te. Se l’altra persona ti riscrive, tornerà solo con i nuovi messaggi.",
+"chat_deleted": "Conversazione eliminata",
+"team_chat": "Team di Zajel",
+"team_chat_sub": "Domande, problemi e idee",
+"team_chat_hint": "Rispondiamo nella tua lingua",
+"team_chat_empty": "Scrivici qualsiasi domanda, problema o idea: il team di Zajel ti risponderà qui nella tua lingua.",
+"team_chat_write": "Scrivi al team di Zajel",
+"gift_left": "+{n} in regalo",
+"gift_title": "Un regalo dal team di Zajel 🎁",
+"gift_pigeons": "{n} piccioni extra, usati dopo quelli gratuiti del giorno",
+"gift_vip": "VIP per {n} giorni",
+"gift_points": "{n} punti",
+})
+
+# web version
+T.update({
+"web_calls": "Le chiamate vocali e video sono disponibili nell’app Zajel per Android.",
+"web_store": "Gli acquisti sono disponibili nell’app Zajel per Android tramite Google Play.",
+})

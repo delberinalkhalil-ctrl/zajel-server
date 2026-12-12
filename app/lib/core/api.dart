@@ -1,9 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:http/http.dart' as http;
 
 import 'config.dart';
 import 'models.dart';
@@ -21,17 +21,17 @@ class ApiException implements Exception {
 class Api {
   static FirebaseFirestore get fs => FirebaseFirestore.instance;
   static String get uid => FirebaseAuth.instance.currentUser?.uid ?? '';
-  static final _http = HttpClient()..connectionTimeout = const Duration(seconds: 15);
+  static final _http = http.Client();
 
   static Future<Map<String, dynamic>> _send(String path, List<int> body, String contentType, {Duration timeout = const Duration(seconds: 40)}) async {
     final token = await FirebaseAuth.instance.currentUser?.getIdToken();
     try {
-      final req = await _http.postUrl(Uri.parse('${Cfg.apiBase}$path'));
-      req.headers.set(HttpHeaders.contentTypeHeader, contentType);
-      if (token != null) req.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
-      req.add(body);
-      final res = await req.close().timeout(timeout);
-      final text = await res.transform(utf8.decoder).join();
+      final res = await _http.post(
+        Uri.parse('${Cfg.apiBase}$path'),
+        headers: {'content-type': contentType, if (token != null) 'authorization': 'Bearer $token'},
+        body: body,
+      ).timeout(timeout);
+      final text = utf8.decode(res.bodyBytes);
       final json = text.isEmpty ? <String, dynamic>{} : jsonDecode(text) as Map<String, dynamic>;
       final err = json['error'];
       if (res.statusCode >= 400 || err != null) {
@@ -104,7 +104,17 @@ class Api {
       .orderBy('updatedAt', descending: true)
       .limit(60)
       .snapshots()
-      .map((q) => q.docs.map((d) => ChatInfo(d.id, d.data())).toList());
+      .map((q) => q.docs.map((d) => ChatInfo(d.id, d.data())).where((c) => !c.hiddenFor(uid)).toList());
+
+  /// My conversation with the Zajel team: unread replies count, and the messages.
+  static Stream<int> supportUnread() =>
+      fs.doc('support/$uid').snapshots().map((s) => (s.data()?['unreadUser'] as num?)?.toInt() ?? 0);
+  static Stream<List<SupportMsg>> supportMessages() => fs
+      .collection('support/$uid/messages')
+      .orderBy('at', descending: true)
+      .limit(150)
+      .snapshots()
+      .map((q) => q.docs.map((d) => SupportMsg(d.id, d.data())).toList());
 
   static Stream<ChatInfo?> chat(String id) =>
       fs.doc('chats/$id').snapshots().map((s) => s.exists ? ChatInfo(s.id, s.data()!) : null);

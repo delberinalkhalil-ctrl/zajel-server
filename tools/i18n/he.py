@@ -421,3 +421,55 @@ T.update({
 "challenge_done": "האתגר הושלם! 🎉",
 "did_you_know": "הידעת?",
 })
+
+# 3D pigeons
+T.update({
+"pigeon_color": "צבע היונה שלי",
+"color_white": "לבן",
+"color_black": "שחור",
+"color_blue": "כחול",
+"color_gold": "זהב",
+"credits": "קרדיטים",
+"credits_body": "3D pigeon models:\n• Standing pigeon: \"Pigeon\" by kenchoo, based on \"Pigeon #1\" by ₦₥₵ ฿₵ (Sketchfab), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Colours changed for Zajel.\n• Flying dove: \"Mourning Dove - in Flight\" by Oregon State University | Ecampus (Sketchfab), licensed under CC BY 4.0. Colours changed for Zajel.\n3D globe: three.js (MIT). Map data: Natural Earth (public domain).",
+})
+
+# onboarding and moments
+T.update({
+"onb_1_t": "כתבו מכתב, והיונה תבחר לכם חבר",
+"onb_1_b": "המכתב שלכם עף לאדם שאינכם מכירים, אי שם בעולם. אם יתפוס אותו, תתחיל ביניכם שיחה.",
+"onb_2_t": "כל מכתב מגיע בשפת הקורא",
+"onb_2_b": "מכתבים וצ׳אטים מתורגמים אוטומטית: אתם כותבים בשפתכם והצד השני קורא בשפתו.",
+"onb_3_t": "השליטה בידיים שלכם",
+"onb_3_b": "אף אחד לא רואה את המספר או המייל שלכם. אפשר לחסום ולדווח בכל רגע, והדיווחים נבדקים.",
+"onb_next": "הבא",
+"onb_start": "להתחיל",
+"onb_skip": "דילוג",
+"sent_anim": "המכתב שלכם בדרך!",
+"time_left": "נותרו {h} שעות לפני שתעוף הלאה",
+"landed_toast": "יונה חדשה נחתה אצלכם",
+})
+
+# team chat, delete chat, gifts
+T.update({
+"delete": "מחיקה",
+"delete_chat": "מחיקת השיחה",
+"delete_chat_q": "למחוק את השיחה עם {name}?",
+"delete_chat_body": "השיחה וההודעות ייעלמו אצלכם. אם הצד השני יכתוב שוב, השיחה תחזור עם ההודעות החדשות בלבד.",
+"chat_deleted": "השיחה נמחקה",
+"team_chat": "צוות Zajel",
+"team_chat_sub": "שאלות, תקלות והצעות",
+"team_chat_hint": "אנחנו עונים בשפה שלכם",
+"team_chat_empty": "כתבו לנו כל שאלה, תקלה או הצעה, וצוות Zajel יענה כאן בשפה שלכם.",
+"team_chat_write": "כתיבה לצוות Zajel",
+"gift_left": "+{n} במתנה",
+"gift_title": "מתנה מצוות Zajel 🎁",
+"gift_pigeons": "{n} יונים נוספות, לשימוש אחרי היונים החינמיות של היום",
+"gift_vip": "VIP ל-{n} ימים",
+"gift_points": "{n} נקודות",
+})
+
+# web version
+T.update({
+"web_calls": "שיחות קול ווידאו זמינות באפליקציית Zajel לאנדרואיד.",
+"web_store": "רכישות זמינות באפליקציית Zajel לאנדרואיד דרך Google Play.",
+})

@@ -8,6 +8,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'api.dart';
 import 'config.dart';
 import 'lock.dart';
+import 'plat.dart';
 
 /// Google Play Billing. Nothing is granted on the device: every purchase is verified by the server first.
 class Billing extends ChangeNotifier {
@@ -25,6 +26,11 @@ class Billing extends ChangeNotifier {
   Future<void> start() async {
     if (_started) return;
     _started = true;
+    if (isWebApp) {
+      // Purchases go through Google Play, so they are only in the Android app.
+      notifyListeners();
+      return;
+    }
     try {
       available = await _iap.isAvailable();
       if (!available) {

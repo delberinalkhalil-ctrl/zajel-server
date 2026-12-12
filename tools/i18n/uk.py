@@ -421,3 +421,55 @@ T.update({
 "challenge_done": "Завдання виконано! 🎉",
 "did_you_know": "А ти знав(ла)?",
 })
+
+# 3D pigeons
+T.update({
+"pigeon_color": "Колір мого голуба",
+"color_white": "Білий",
+"color_black": "Чорний",
+"color_blue": "Синій",
+"color_gold": "Золотий",
+"credits": "Автори",
+"credits_body": "3D pigeon models:\n• Standing pigeon: \"Pigeon\" by kenchoo, based on \"Pigeon #1\" by ₦₥₵ ฿₵ (Sketchfab), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0). Colours changed for Zajel.\n• Flying dove: \"Mourning Dove - in Flight\" by Oregon State University | Ecampus (Sketchfab), licensed under CC BY 4.0. Colours changed for Zajel.\n3D globe: three.js (MIT). Map data: Natural Earth (public domain).",
+})
+
+# onboarding and moments
+T.update({
+"onb_1_t": "Напиши лист — і голуб обере тобі друга",
+"onb_1_b": "Твій лист летить до незнайомця десь у світі. Якщо він його спіймає, почнеться розмова.",
+"onb_2_t": "Кожен лист приходить мовою читача",
+"onb_2_b": "Листи й чати перекладаються автоматично: ти пишеш своєю мовою, а співрозмовник читає своєю.",
+"onb_3_t": "Усе під твоїм контролем",
+"onb_3_b": "Ніхто не бачить твого номера чи пошти. Ти можеш заблокувати й поскаржитися будь-коли; скарги перевіряються.",
+"onb_next": "Далі",
+"onb_start": "Почати",
+"onb_skip": "Пропустити",
+"sent_anim": "Твій лист у дорозі!",
+"time_left": "Залишилося {h} год, потім він полетить до іншого",
+"landed_toast": "До тебе прилетів новий голуб",
+})
+
+# team chat, delete chat, gifts
+T.update({
+"delete": "Видалити",
+"delete_chat": "Видалити розмову",
+"delete_chat_q": "Видалити розмову з {name}?",
+"delete_chat_body": "Розмова та повідомлення зникнуть у тебе. Якщо співрозмовник напише знову, вона повернеться лише з новими повідомленнями.",
+"chat_deleted": "Розмову видалено",
+"team_chat": "Команда Zajel",
+"team_chat_sub": "Питання, проблеми та ідеї",
+"team_chat_hint": "Відповідаємо твоєю мовою",
+"team_chat_empty": "Напиши нам будь-яке питання, проблему чи ідею — команда Zajel відповість тут твоєю мовою.",
+"team_chat_write": "Написати команді Zajel",
+"gift_left": "+{n} у подарунок",
+"gift_title": "Подарунок від команди Zajel 🎁",
+"gift_pigeons": "{n} додаткових голубів — після безкоштовних на сьогодні",
+"gift_vip": "VIP на {n} дн.",
+"gift_points": "{n} балів",
+})
+
+# web version
+T.update({
+"web_calls": "Голосові та відеодзвінки доступні в застосунку Zajel для Android.",
+"web_store": "Покупки доступні в застосунку Zajel для Android через Google Play.",
+})
