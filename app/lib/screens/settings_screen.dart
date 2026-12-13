@@ -15,6 +15,7 @@ import '../core/plat.dart';
 import '../core/push.dart';
 import '../core/session.dart';
 import '../widgets/common.dart';
+import '../widgets/invite_sheet.dart';
 import 'lock_screen.dart';
 import 'passport_screen.dart';
 
@@ -225,6 +226,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
             ]),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            color: kRed,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              leading: const Text('🎁', style: TextStyle(fontSize: 28)),
+              title: Text(context.t('invite_title'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+              subtitle: Text(context.t('invite_tile_sub', {'n': '5'}), style: const TextStyle(color: Colors.white70)),
+              trailing: const Icon(Icons.chevron_right, color: Colors.white),
+              onTap: () => showInviteSheet(context),
+            ),
           ),
           const SizedBox(height: 16),
           section(context.t('profile'), [

@@ -20,6 +20,7 @@ class ProfileSetupScreen extends StatefulWidget {
 class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   final _name = TextEditingController(text: FirebaseAuth.instance.currentUser?.displayName ?? '');
   final _city = TextEditingController();
+  final _invite = TextEditingController();
   int? _year;
   String? _country;
   LatLon? _loc;
@@ -31,6 +32,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   void dispose() {
     _name.dispose();
     _city.dispose();
+    _invite.dispose();
     super.dispose();
   }
 
@@ -70,6 +72,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         'city': _city.text.trim(),
         'loc': (_loc ?? c.loc).toMap(),
       });
+      // A friend's invite code is optional; a wrong code must not stop the sign-up.
+      final code = _invite.text.trim();
+      if (code.isNotEmpty) {
+        try {
+          await Api.call('redeemInvite', {'code': code});
+        } catch (_) {}
+      }
       if (mounted) await context.read<AppState>().setLanguage(lang);
     } catch (e) {
       if (mounted) setState(() => _err = errText(context, e));
@@ -124,6 +133,13 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         ),
         const SizedBox(height: 12),
         TextField(controller: _city, maxLength: 60, decoration: InputDecoration(labelText: context.t('city'))),
+        TextField(
+          controller: _invite,
+          maxLength: 10,
+          textCapitalization: TextCapitalization.characters,
+          decoration: InputDecoration(labelText: context.t('invite_code_optional'), helperText: context.t('invite_code_help', {'n': '5'})),
+        ),
+        const SizedBox(height: 8),
         if (_err != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(_err!, style: const TextStyle(color: kRed))),
         FilledButton(onPressed: _busy ? null : _save, child: Text(context.t('setup_done'))),
       ]),

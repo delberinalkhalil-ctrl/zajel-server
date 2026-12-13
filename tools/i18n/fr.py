@@ -473,3 +473,33 @@ T.update({
 "web_calls": "Les appels audio et vidéo sont disponibles dans l’application Android Zajel.",
 "web_store": "Les achats se font dans l’application Android Zajel via Google Play.",
 })
+
+# invite friends
+T.update({
+"invite_title": "Inviter des amis",
+"invite_body": "Chaque ami qui s’inscrit avec votre code reçoit {n} pigeons offerts, et vous aussi.",
+"invite_your_code": "Votre code d’invitation (touchez pour copier)",
+"invite_share": "Partager le code",
+"invite_share_text": "Essaie Zajel : écris une lettre et envoie-la avec un pigeon à un ami dans un autre pays 🕊️ Utilise mon code {code} à l’inscription pour recevoir {n} pigeons offerts : {link}",
+"invite_count": "Inscrits avec votre code : {n}",
+"invite_have_code": "Quelqu’un vous a invité ? Entrez son code",
+"invite_redeem": "Valider",
+"invite_redeemed": "Vous avez reçu {n} pigeons offerts 🎁",
+"invite_tile_sub": "{n} pigeons offerts pour vous et chaque ami inscrit",
+"invite_code_optional": "Code d’invitation d’un ami (facultatif)",
+"invite_code_help": "Vous et votre ami recevez chacun {n} pigeons offerts",
+"err_bad_code": "Ce code n’est pas valide",
+"err_own_code": "Vous ne pouvez pas utiliser votre propre code",
+"err_already_invited": "Vous avez déjà utilisé un code d’invitation",
+"err_invite_too_late": "Un code d’invitation ne peut être saisi que la première semaine",
+})
+
+# arrival moment
+T.update({
+"arrival_title": "Un pigeon s’est posé chez vous !",
+"arrival_from": "Une lettre de {name}, {where}",
+"arrival_time_there": "heure approximative là-bas",
+"arrival_read": "Lire la lettre",
+"time_am": "AM",
+"time_pm": "PM",
+})

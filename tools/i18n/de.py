@@ -473,3 +473,33 @@ T.update({
 "web_calls": "Sprach- und Videoanrufe gibt es in der Zajel-App für Android.",
 "web_store": "Käufe sind in der Zajel-App für Android über Google Play möglich.",
 })
+
+# invite friends
+T.update({
+"invite_title": "Freunde einladen",
+"invite_body": "Jeder Freund, der mit deinem Code beitritt, bekommt {n} Geschenktauben – du auch.",
+"invite_your_code": "Dein Einladungscode (zum Kopieren tippen)",
+"invite_share": "Code teilen",
+"invite_share_text": "Probier Zajel: Schreib einen Brief und schick ihn mit einer Taube zu einem Freund in einem anderen Land 🕊️ Nutze bei der Anmeldung meinen Code {code} und bekomme {n} Geschenktauben: {link}",
+"invite_count": "Mit deinem Code beigetreten: {n}",
+"invite_have_code": "Hat dich jemand eingeladen? Code eingeben",
+"invite_redeem": "Bestätigen",
+"invite_redeemed": "Du hast {n} Geschenktauben bekommen 🎁",
+"invite_tile_sub": "{n} Geschenktauben für dich und jeden Freund, der beitritt",
+"invite_code_optional": "Einladungscode eines Freundes (optional)",
+"invite_code_help": "Du und dein Freund bekommt je {n} Geschenktauben",
+"err_bad_code": "Dieser Code ist ungültig",
+"err_own_code": "Du kannst deinen eigenen Code nicht nutzen",
+"err_already_invited": "Du hast schon einen Einladungscode benutzt",
+"err_invite_too_late": "Codes können nur in der ersten Woche eingegeben werden",
+})
+
+# arrival moment
+T.update({
+"arrival_title": "Eine Taube ist bei dir gelandet!",
+"arrival_from": "Ein Brief von {name} aus {where}",
+"arrival_time_there": "ungefähre Uhrzeit dort",
+"arrival_read": "Brief lesen",
+"time_am": "AM",
+"time_pm": "PM",
+})

@@ -473,3 +473,33 @@ T.update({
 "web_calls": "Chamadas de voz e vídeo estão disponíveis no app Zajel para Android.",
 "web_store": "As compras estão disponíveis no app Zajel para Android pelo Google Play.",
 })
+
+# invite friends
+T.update({
+"invite_title": "Convide amigos",
+"invite_body": "Cada amigo que entrar com seu código ganha {n} pombos de presente, e você também.",
+"invite_your_code": "Seu código de convite (toque para copiar)",
+"invite_share": "Compartilhar código",
+"invite_share_text": "Experimente o Zajel: escreva uma carta e envie com um pombo para um amigo em outro país 🕊️ Use meu código {code} ao se cadastrar e ganhe {n} pombos de presente: {link}",
+"invite_count": "Entraram com seu código: {n}",
+"invite_have_code": "Alguém te convidou? Digite o código",
+"invite_redeem": "Confirmar",
+"invite_redeemed": "Você ganhou {n} pombos de presente 🎁",
+"invite_tile_sub": "{n} pombos de presente para você e cada amigo que entrar",
+"invite_code_optional": "Código de convite de um amigo (opcional)",
+"invite_code_help": "Você e seu amigo ganham {n} pombos de presente cada",
+"err_bad_code": "Este código não é válido",
+"err_own_code": "Você não pode usar seu próprio código",
+"err_already_invited": "Você já usou um código de convite",
+"err_invite_too_late": "O código só pode ser usado na primeira semana",
+})
+
+# arrival moment
+T.update({
+"arrival_title": "Um pombo pousou com você!",
+"arrival_from": "Uma carta de {name} em {where}",
+"arrival_time_there": "hora aproximada lá",
+"arrival_read": "Ler a carta",
+"time_am": "AM",
+"time_pm": "PM",
+})

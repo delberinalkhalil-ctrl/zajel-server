@@ -11,6 +11,7 @@ import '../core/i18n.dart';
 import '../core/models.dart';
 import '../core/push.dart';
 import '../core/session.dart';
+import '../widgets/arrival_dialog.dart';
 import '../widgets/common.dart';
 import 'calls.dart';
 import 'chat_screen.dart';
@@ -29,6 +30,7 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _tab = 0;
+  bool _arrivalOpen = false;
   late final Stream<List<Pigeon>> _inbox = Api.inbox();
   Set<String>? _seenLetters;
   int _supportUnread = 0;
@@ -38,15 +40,23 @@ class _HomeShellState extends State<HomeShell> {
   void _onInbox(List<Pigeon>? list) {
     if (list == null) return;
     final ids = list.map((p) => p.id).toSet();
-    final fresh = _seenLetters != null && ids.difference(_seenLetters!).isNotEmpty;
+    final newIds = _seenLetters == null ? const <String>{} : ids.difference(_seenLetters!);
     _seenLetters = ids;
-    if (!fresh) return;
+    if (newIds.isEmpty) return;
+    final p = list.firstWhere((x) => newIds.contains(x.id));
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       HapticFeedback.heavyImpact();
       await Future<void>.delayed(const Duration(milliseconds: 140));
       HapticFeedback.heavyImpact();
-      if (mounted && _tab != 1) showInfo(context, context.t('landed_toast'));
+      if (!mounted || _tab == 1) return;
+      // One arrival card at a time; more letters landing meanwhile wait in the inbox.
+      if (_arrivalOpen) return showInfo(context, context.t('landed_toast'));
+      final me = context.meNow;
+      _arrivalOpen = true;
+      final read = await showArrival(context, p, me.loc);
+      _arrivalOpen = false;
+      if (read && mounted) go(1);
     });
   }
   late final Stream<List<ChatInfo>> _chats = Api.chats();

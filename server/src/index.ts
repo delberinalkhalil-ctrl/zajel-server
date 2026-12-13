@@ -8,6 +8,7 @@ import { landPigeon } from './jobs';
 import { blockUser, unblockUser, reportUser } from './safety';
 import { logError } from './errors';
 import { supportSend, supportRead, adminSupportList, adminSupportThread, adminSupportReply } from './support';
+import { myInvite, redeemInvite } from './invites';
 import { countryFact } from './facts';
 import {
   adminMe, adminStats, adminReports, adminUser, adminChat, adminAction, adminLog, adminErrors, adminSetRole, adminRoles, adminAnnounce,
@@ -26,5 +27,6 @@ export const handlers: Record<string, Handler> = {
   adminMe, adminStats, adminReports, adminUser, adminChat, adminAction, adminLog, adminErrors, adminSetRole, adminRoles, adminAnnounce,
   adminGrant, adminFind,
   supportSend, supportRead, adminSupportList, adminSupportThread, adminSupportReply,
+  myInvite, redeemInvite,
 };
 export { pigeonClock, vipExpiry } from './jobs';

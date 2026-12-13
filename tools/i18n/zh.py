@@ -473,3 +473,33 @@ T.update({
 "web_calls": "语音和视频通话请使用 Zajel 安卓应用。",
 "web_store": "购买请在 Zajel 安卓应用中通过 Google Play 完成。",
 })
+
+# invite friends
+T.update({
+"invite_title": "邀请好友",
+"invite_body": "每位用你的邀请码加入的好友都会获得 {n} 只赠送信鸽，你也一样。",
+"invite_your_code": "你的邀请码（点按复制）",
+"invite_share": "分享邀请码",
+"invite_share_text": "来试试 Zajel：写一封信，让信鸽带给另一个国家的朋友 🕊️ 注册时输入我的邀请码 {code}，即可获得 {n} 只赠送信鸽：{link}",
+"invite_count": "已通过你的邀请码加入：{n}",
+"invite_have_code": "有人邀请你吗？输入邀请码",
+"invite_redeem": "确认",
+"invite_redeemed": "你获得了 {n} 只赠送信鸽 🎁",
+"invite_tile_sub": "你和每位加入的好友都可获得 {n} 只赠送信鸽",
+"invite_code_optional": "好友的邀请码（选填）",
+"invite_code_help": "你和好友各获得 {n} 只赠送信鸽",
+"err_bad_code": "邀请码无效",
+"err_own_code": "不能使用自己的邀请码",
+"err_already_invited": "你已使用过邀请码",
+"err_invite_too_late": "邀请码只能在注册后一周内填写",
+})
+
+# arrival moment
+T.update({
+"arrival_title": "一只信鸽落在你这里！",
+"arrival_from": "来自{where}的 {name} 的信",
+"arrival_time_there": "当地大约时间",
+"arrival_read": "阅读这封信",
+"time_am": "上午",
+"time_pm": "下午",
+})

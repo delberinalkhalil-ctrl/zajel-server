@@ -65,6 +65,10 @@ h1 em{font-style:normal;color:var(--gold)}
 .chip.b{bottom:10%;inset-inline-end:0}
 .chip.hide{opacity:0;transform:translateY(8px)}
 
+.invite{display:none;margin:0 auto 18px;max-width:560px;background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 18px;box-shadow:0 10px 30px #0006;text-align:center}
+.invite.on{display:block}
+.invite b{font-size:1.6rem;letter-spacing:.3em;font-family:Plex,system-ui,sans-serif;direction:ltr;display:inline-block;margin:4px 0}
+.invite button{font:inherit;border:0;background:var(--red);color:#fff;border-radius:10px;padding:6px 14px;cursor:pointer;margin-inline-start:8px}
 /* airmail band */
 .band{height:10px;background:repeating-linear-gradient(-45deg,var(--red) 0 18px,var(--paper) 18px 30px,var(--blue) 30px 48px,var(--paper) 48px 60px)}
 
@@ -168,6 +172,7 @@ footer .cr{font-size:.8rem;line-height:1.6;opacity:.8}
     </div>
   </div>
 </div>
+<div class="wrap"><div class="invite" id="invite"><div data-k="inv_t">صديقك دعاك إلى زاجل! 🎁</div><b id="invCode"></b><button type="button" id="invCopy" data-k="inv_copy">نسخ</button><div style="font-size:.92rem;color:#5a6280" data-k="inv_s">اكتب هذا الرمز عند التسجيل في التطبيق لتحصل أنت وصديقك على 5 زواجل هدية.</div></div></div>
 <div class="band"></div>
 
 <section class="paper" id="how">
@@ -276,6 +281,7 @@ footer .cr{font-size:.8rem;line-height:1.6;opacity:.8}
     sf3: 'Links and phone numbers are blocked in first messages.', sf4: 'Lock the app with a PIN or fingerprint, and delete your account any time.',
     stamp: 'Air mail · Zajel', end_t: 'Your first pigeon is waiting', end_s: 'Who knows where it will land?',
     l_priv: 'Privacy policy', l_terms: 'Terms of use', l_child: 'Child safety standards', l_del: 'Delete account', l_mail: 'Contact us',
+    inv_t: 'A friend invited you to Zajel! 🎁', inv_copy: 'Copy', inv_s: 'Enter this code when you sign up in the app, and you and your friend each get 5 gift pigeons.',
     credits: '3D pigeon models: “Pigeon” by kenchoo and “Mourning Dove - in Flight” by Oregon State University | Ecampus (Sketchfab), licensed under CC BY 4.0, colours changed. Globe: three.js (MIT); map data: Natural Earth. Fonts: IBM Plex Sans Arabic and Cairo (OFL).'
   };
   var AR = {};
@@ -294,6 +300,20 @@ footer .cr{font-size:.8rem;line-height:1.6;opacity:.8}
   }
   btn.addEventListener('click', function () { apply(lang === 'ar' ? 'en' : 'ar'); });
   if (lang !== 'ar') apply('en');
+
+  // Invite link: /zajel/?i=CODE shows the code to type in the app, and passes it to Google Play.
+  var inv = ((location.search.match(/[?&]i=([A-Za-z0-9]{4,10})/) || [])[1] || '').toUpperCase();
+  if (inv) {
+    document.getElementById('invCode').textContent = inv;
+    document.getElementById('invite').classList.add('on');
+    document.getElementById('invCopy').addEventListener('click', function () {
+      try { navigator.clipboard.writeText(inv); } catch (e) {}
+      this.textContent = lang === 'ar' ? '✓ تم النسخ' : '✓ Copied';
+    });
+    document.querySelectorAll('a[href*="play.google.com"]').forEach(function (a) {
+      a.href = a.href + '&referrer=' + encodeURIComponent('utm_source=invite&utm_content=' + inv);
+    });
+  }
 
   // live 3D globe from the app, with demo pigeons flying between cities
   var C = [
