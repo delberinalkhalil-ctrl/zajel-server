@@ -107,6 +107,12 @@ jobs:
           grep -o 'foregroundServiceType="[^"]*"' "$f" | sort -u || true
           if grep -q 'MEDIA_PROJECTION\|mediaProjection' "$f"; then echo "::error::media projection still present"; exit 1; fi
 
+      - name: Size report
+        run: |
+          ls -la build/app/outputs/bundle/release/app-release.aab
+          unzip -l build/app/outputs/bundle/release/app-release.aab | sort -k1 -n -r | head -45
+          (cd android && ./gradlew -q app:dependencies --configuration releaseRuntimeClasspath 2>/dev/null | grep -i 'io.agora' | sed 's/^[ |+\\-]*//' | sort -u) || true
+
       - uses: actions/upload-artifact@v4
         with:
           name: zajel-release-aab
