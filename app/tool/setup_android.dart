@@ -136,15 +136,21 @@ subprojects {
   manifest.writeAsStringSync(m);
   _ok('AndroidManifest permissions');
 
-  // 4b. Leave out Agora's screen-sharing extension (its service needs the media projection permission).
+  // 4b. Leave out Agora extensions Zajel never uses: screen sharing (its service needs the media projection
+  // permission), plus beauty, virtual background, face, lip-sync, content inspection, video quality analysis and
+  // AV1 encoding. Together they add about 25 MB to every download. Noise suppression and echo cancellation stay.
+  const agoraUnused = [
+    'full-screen-sharing', 'clear-vision', 'audio-beauty', 'full-content-inspect', 'full-face-capture', 'full-face-detect',
+    'full-video-av1-codec-enc', 'full-virtual-background', 'full-voice-drive', 'full-vqa',
+  ];
   if (kts.existsSync()) {
     var s = kts.readAsStringSync();
-    if (!s.contains('full-screen-sharing')) {
-      s += '\nconfigurations.all {\n    exclude(group = "io.agora.rtc", module = "full-screen-sharing")\n}\n';
+    if (!s.contains('agora-unused')) {
+      s += '\n// agora-unused\nconfigurations.all {\n${agoraUnused.map((m) => '    exclude(group = "io.agora.rtc", module = "$m")').join('\n')}\n}\n';
       kts.writeAsStringSync(s);
     }
   }
-  _ok('Agora screen sharing excluded');
+  _ok('Unused Agora extensions excluded');
 
   // 4c. Keep Agora's classes in the shrunk release build (its native code calls them by name).
   File('android/app/proguard-rules.pro').writeAsStringSync('''-keep class io.agora.** { *; }
