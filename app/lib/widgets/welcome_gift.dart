@@ -227,7 +227,7 @@ class _GiftBoxState extends State<_GiftBox> with TickerProviderStateMixin {
       child: Transform.scale(
         scale: .8 + .2 * Curves.easeOutBack.transform(_interval(r, 0, .35)),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('+$shown', style: const TextStyle(fontFamily: kTitleFont, fontSize: 46, fontWeight: FontWeight.w800, color: kRed, height: 1)),
+          Text('+$shown', textDirection: TextDirection.ltr, style: const TextStyle(fontFamily: kTitleFont, fontSize: 46, fontWeight: FontWeight.w800, color: kRed, height: 1)),
           const SizedBox(height: 8),
           for (var i = 0; i < lines.length; i++)
             Opacity(
