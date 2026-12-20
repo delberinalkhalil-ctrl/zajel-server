@@ -6,7 +6,7 @@ import { env } from './runtime';
 import { onCall } from './runtime';
 import { START_POINTS, isLang, FREE_PIGEONS_PER_DAY } from './config';
 import { bad, db, FieldValue, getUser, isVip, publicCity, requireUid, Timestamp, todayUtc, UserDoc } from './common';
-import { hasGold, welcomePack } from './welcome';
+import { hasGold, welcomeStart } from './welcome';
 import { coarse, validLatLon } from './geo';
 import { normalize } from './moderation';
 
@@ -48,8 +48,8 @@ export const initUser = onCall(async req => {
       tx.set(ref, {
         ...base, points: START_POINTS, vipUntil: null, vipActive: false, freeDate: todayUtc(), freeLeft: FREE_PIGEONS_PER_DAY,
         receiving: true, banned: false, blocked: [], fcm: [], rand: Math.random(), createdAt: Timestamp.now(),
-        settings: { notif: true, sound: true, showCity: true, calls: 'all', ghost: false, hideRead: false, badge: true, priority: false, pigeonColor: 'gold' },
-        ...welcomePack(),
+        settings: { notif: true, sound: true, showCity: true, calls: 'all', ghost: false, hideRead: false, badge: true, priority: false },
+        ...welcomeStart(),
       });
     } else tx.update(ref, base);
     tx.set(db().doc(`profiles/${uid}`), {

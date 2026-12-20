@@ -2,22 +2,19 @@ import { onCall } from './runtime';
 import { logger } from './runtime';
 import { db, fail, FieldValue, requireUid, Timestamp, UserDoc } from './common';
 
-/** Gift pigeons every new account gets at sign-up. */
+/** Gift pigeons in the welcome box every new account opens. */
 export const WELCOME_GIFT = 10;
-/** Days a new account may fly the gold pigeon (otherwise a VIP colour). */
+/** Days a new account may fly the gold pigeon (otherwise a VIP colour), counted from opening the box. */
 export const WELCOME_GOLD_DAYS = 7;
-/** First-week rewards: day of the week (day 1 is the sign-up day) → gift pigeons. Day 7 also earns the "postman" badge. */
+/** First-week gifts: day of the week (day 1 is the sign-up day) → gift pigeons. Day 7 also earns the "postman" badge. */
 export const WELCOME_DAYS: Record<number, number> = { 2: 2, 4: 3, 7: 5 };
+/** A gift not opened by then is gone. */
+const LAST_DAY = 10;
 const DAY = 864e5;
 
-/** What a brand-new account gets, merged into its first users document. */
-export function welcomePack(now = Date.now()) {
-  return {
-    giftPigeons: WELCOME_GIFT,
-    welcomeAt: Timestamp.fromMillis(now),
-    goldUntil: Timestamp.fromMillis(now + WELCOME_GOLD_DAYS * DAY),
-    welcomeDays: [] as number[],
-  };
+/** Marks a brand-new account for the welcome week; the gifts themselves come when the box is opened. */
+export function welcomeStart(now = Date.now()) {
+  return { welcomeAt: Timestamp.fromMillis(now), welcomeDays: [] as number[] };
 }
 
 export const hasGold = (u: Partial<UserDoc>) => {
@@ -32,33 +29,51 @@ export function welcomeDay(u: Partial<UserDoc>, now = Date.now()) {
   return Math.floor((now - at) / DAY) + 1;
 }
 
-/**
- * Called when the app opens. Hands out the first-week rewards that are due and not yet given
- * (a missed day is still given later in the week), and says what comes next.
- */
+/** What is waiting in the gift box right now: the welcome pack and any first-week days not yet opened. */
+export function giftsDue(u: Partial<UserDoc>, now = Date.now()) {
+  const day = welcomeDay(u, now);
+  const claimed = new Set<number>(((u as any).welcomeDays ?? []) as number[]);
+  if (!day || day > LAST_DAY) return { day, pack: false, days: [] as number[], pigeons: 0, claimed };
+  const pack = !(u as any).welcomeOpened;
+  const days = Object.keys(WELCOME_DAYS).map(Number).filter(d => d <= day && !claimed.has(d));
+  const pigeons = (pack ? WELCOME_GIFT : 0) + days.reduce((a, d) => a + WELCOME_DAYS[d], 0);
+  return { day, pack, days, pigeons, claimed };
+}
+
+function nextGift(day: number, claimed: Set<number>) {
+  const next = Object.keys(WELCOME_DAYS).map(Number).find(d => d > day && !claimed.has(d));
+  return next ? { nextDay: next, nextPigeons: WELCOME_DAYS[next] } : {};
+}
+
+/** Called when the app opens: is there a gift box to show? Changes nothing. */
 export const welcomeCheckIn = onCall(async req => {
   const uid = requireUid(req);
+  const s = await db().doc(`users/${uid}`).get();
+  if (!s.exists) fail('no_profile');
+  const g = giftsDue(s.data() as UserDoc);
+  return { day: g.day, pack: g.pack, days: g.days, pigeons: g.pigeons, postman: g.days.includes(7), ...nextGift(g.day, g.claimed) };
+});
+
+/** The person tapped the gift box: hand out everything in it. Opening twice gives nothing more. */
+export const openGift = onCall(async req => {
+  const uid = requireUid(req);
   const ref = db().doc(`users/${uid}`);
-  let out: Record<string, unknown> = { rewards: [] };
+  let out: Record<string, unknown> = {};
   await db().runTransaction(async tx => {
     const s = await tx.get(ref);
     if (!s.exists) fail('no_profile');
     const u = s.data() as UserDoc;
-    const day = welcomeDay(u);
-    if (!day) { out = { rewards: [], active: false }; return; }
-    const claimed = new Set<number>(((u as any).welcomeDays ?? []) as number[]);
-    const due = Object.keys(WELCOME_DAYS).map(Number).filter(d => d <= day && day <= 7 + 3 && !claimed.has(d));
-    const pigeons = due.reduce((a, d) => a + WELCOME_DAYS[d], 0);
-    if (due.length) {
-      tx.update(ref, { giftPigeons: FieldValue.increment(pigeons), welcomeDays: FieldValue.arrayUnion(...due) });
-      due.forEach(d => claimed.add(d));
-    }
-    const next = Object.keys(WELCOME_DAYS).map(Number).find(d => d > day && !claimed.has(d));
-    out = {
-      active: day <= 7, day, rewards: due.map(d => ({ day: d, pigeons: WELCOME_DAYS[d] })), pigeons,
-      postman: due.includes(7), ...(next ? { nextDay: next, nextPigeons: WELCOME_DAYS[next] } : {}),
-    };
+    const g = giftsDue(u);
+    if (!g.pigeons) { out = { pigeons: 0, pack: false, gold: false, postman: false }; return; }
+    const now = Date.now();
+    tx.update(ref, {
+      giftPigeons: FieldValue.increment(g.pigeons),
+      ...(g.days.length ? { welcomeDays: FieldValue.arrayUnion(...g.days) } : {}),
+      ...(g.pack ? { welcomeOpened: Timestamp.fromMillis(now), goldUntil: Timestamp.fromMillis(now + WELCOME_GOLD_DAYS * DAY), 'settings.pigeonColor': 'gold' } : {}),
+    });
+    g.days.forEach(d => g.claimed.add(d));
+    out = { pigeons: g.pigeons, pack: g.pack, gold: g.pack, goldDays: WELCOME_GOLD_DAYS, postman: g.days.includes(7), ...nextGift(g.day, g.claimed) };
   });
-  if ((out.pigeons as number) > 0) logger.info('welcome reward', { uid, ...out });
+  if ((out.pigeons as number) > 0) logger.info('gift opened', { uid, ...out });
   return out;
 });

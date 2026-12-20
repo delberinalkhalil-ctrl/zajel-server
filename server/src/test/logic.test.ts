@@ -114,15 +114,21 @@ test('limits: one person cannot flood calls, and uploads are capped per day', as
   assert.equal(l.addBytes('a', 100), true, 'a new day starts fresh');
 });
 
-test('welcome week: day counting and pack', async () => {
-  const { welcomeDay, welcomePack, WELCOME_GIFT, WELCOME_DAYS } = await import('../welcome');
+test('welcome week: day counting and what the gift box holds', async () => {
+  const { welcomeDay, welcomeStart, giftsDue, WELCOME_GIFT } = await import('../welcome');
   const now = Date.UTC(2026, 11, 20, 12);
-  const pack = welcomePack(now);
-  assert.equal(pack.giftPigeons, WELCOME_GIFT);
-  assert.equal(pack.goldUntil.toMillis() - now, 7 * 864e5);
-  assert.equal(welcomeDay(pack as any, now), 1);
-  assert.equal(welcomeDay(pack as any, now + 864e5), 2);
-  assert.equal(welcomeDay(pack as any, now + 6.5 * 864e5), 7);
+  const u: any = welcomeStart(now);
+  assert.equal(welcomeDay(u, now), 1);
+  assert.equal(welcomeDay(u, now + 6.5 * 864e5), 7);
   assert.equal(welcomeDay({} as any, now), 0);
-  assert.deepEqual(Object.keys(WELCOME_DAYS).map(Number), [2, 4, 7]);
+  let g = giftsDue(u, now);
+  assert.equal(g.pack, true); assert.equal(g.pigeons, WELCOME_GIFT); assert.deepEqual(g.days, []);
+  u.welcomeOpened = true;
+  assert.equal(giftsDue(u, now).pigeons, 0);
+  g = giftsDue(u, now + 4.2 * 864e5);              // day 5: days 2 and 4 are waiting
+  assert.deepEqual(g.days, [2, 4]); assert.equal(g.pigeons, 5);
+  u.welcomeDays = [2, 4];
+  g = giftsDue(u, now + 6.5 * 864e5);
+  assert.deepEqual(g.days, [7]); assert.equal(g.pigeons, 5);
+  assert.equal(giftsDue(u, now + 12 * 864e5).pigeons, 0);   // too late
 });

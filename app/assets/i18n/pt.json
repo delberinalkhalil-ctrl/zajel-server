@@ -475,16 +475,15 @@
  "time_pm": "PM",
  "ach_welcome": "Primeiro voo",
  "ach_postman": "Carteiro",
- "welcome_title": "Bem-vindo ao Zajel!",
- "welcome_pigeons": "{n} pombos de presente, além dos diários",
  "welcome_gold": "Um pombo dourado nos seus primeiros {days} dias",
  "welcome_stamp": "O selo \"Primeiro voo\" no seu passaporte",
- "welcome_week": "Abra o Zajel na sua primeira semana para ganhar mais:",
  "welcome_day": "Dia {day}: mais {n} pombos",
  "welcome_day_postman": "Dia {day}: {n} pombos e o selo Carteiro",
  "welcome_ok": "Vamos voar",
- "gift_today_title": "Presente de hoje!",
  "gift_today_pigeons": "+{n} pombos de presente adicionados",
  "gift_today_postman": "Você ganhou o selo Carteiro 📮",
- "gift_next": "Próximo presente no dia {day}: {n} pombos"
+ "gift_next": "Próximo presente no dia {day}: {n} pombos",
+ "gift_box_welcome": "Um presente de boas-vindas para você!",
+ "gift_box_day": "Presente do dia {day}!",
+ "gift_box_tap": "Toque na caixa para abrir"
 }

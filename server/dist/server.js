@@ -259,14 +259,10 @@ var publicCity = (u) => u.settings?.showCity === false ? "" : u.city ?? "";
 var WELCOME_GIFT = 10;
 var WELCOME_GOLD_DAYS = 7;
 var WELCOME_DAYS = { 2: 2, 4: 3, 7: 5 };
+var LAST_DAY = 10;
 var DAY = 864e5;
-function welcomePack(now = Date.now()) {
-  return {
-    giftPigeons: WELCOME_GIFT,
-    welcomeAt: import_firestore.Timestamp.fromMillis(now),
-    goldUntil: import_firestore.Timestamp.fromMillis(now + WELCOME_GOLD_DAYS * DAY),
-    welcomeDays: []
-  };
+function welcomeStart(now = Date.now()) {
+  return { welcomeAt: import_firestore.Timestamp.fromMillis(now), welcomeDays: [] };
 }
 var hasGold = (u) => {
   const g = u.goldUntil;
@@ -277,37 +273,49 @@ function welcomeDay(u, now = Date.now()) {
   if (!at) return 0;
   return Math.floor((now - at) / DAY) + 1;
 }
+function giftsDue(u, now = Date.now()) {
+  const day = welcomeDay(u, now);
+  const claimed = new Set(u.welcomeDays ?? []);
+  if (!day || day > LAST_DAY) return { day, pack: false, days: [], pigeons: 0, claimed };
+  const pack = !u.welcomeOpened;
+  const days = Object.keys(WELCOME_DAYS).map(Number).filter((d) => d <= day && !claimed.has(d));
+  const pigeons = (pack ? WELCOME_GIFT : 0) + days.reduce((a, d) => a + WELCOME_DAYS[d], 0);
+  return { day, pack, days, pigeons, claimed };
+}
+function nextGift(day, claimed) {
+  const next = Object.keys(WELCOME_DAYS).map(Number).find((d) => d > day && !claimed.has(d));
+  return next ? { nextDay: next, nextPigeons: WELCOME_DAYS[next] } : {};
+}
 var welcomeCheckIn = onCall(async (req) => {
   const uid = requireUid(req);
+  const s = await db().doc(`users/${uid}`).get();
+  if (!s.exists) fail("no_profile");
+  const g = giftsDue(s.data());
+  return { day: g.day, pack: g.pack, days: g.days, pigeons: g.pigeons, postman: g.days.includes(7), ...nextGift(g.day, g.claimed) };
+});
+var openGift = onCall(async (req) => {
+  const uid = requireUid(req);
   const ref = db().doc(`users/${uid}`);
-  let out = { rewards: [] };
+  let out = {};
   await db().runTransaction(async (tx) => {
     const s = await tx.get(ref);
     if (!s.exists) fail("no_profile");
     const u = s.data();
-    const day = welcomeDay(u);
-    if (!day) {
-      out = { rewards: [], active: false };
+    const g = giftsDue(u);
+    if (!g.pigeons) {
+      out = { pigeons: 0, pack: false, gold: false, postman: false };
       return;
     }
-    const claimed = new Set(u.welcomeDays ?? []);
-    const due = Object.keys(WELCOME_DAYS).map(Number).filter((d) => d <= day && day <= 7 + 3 && !claimed.has(d));
-    const pigeons = due.reduce((a, d) => a + WELCOME_DAYS[d], 0);
-    if (due.length) {
-      tx.update(ref, { giftPigeons: import_firestore.FieldValue.increment(pigeons), welcomeDays: import_firestore.FieldValue.arrayUnion(...due) });
-      due.forEach((d) => claimed.add(d));
-    }
-    const next = Object.keys(WELCOME_DAYS).map(Number).find((d) => d > day && !claimed.has(d));
-    out = {
-      active: day <= 7,
-      day,
-      rewards: due.map((d) => ({ day: d, pigeons: WELCOME_DAYS[d] })),
-      pigeons,
-      postman: due.includes(7),
-      ...next ? { nextDay: next, nextPigeons: WELCOME_DAYS[next] } : {}
-    };
+    const now = Date.now();
+    tx.update(ref, {
+      giftPigeons: import_firestore.FieldValue.increment(g.pigeons),
+      ...g.days.length ? { welcomeDays: import_firestore.FieldValue.arrayUnion(...g.days) } : {},
+      ...g.pack ? { welcomeOpened: import_firestore.Timestamp.fromMillis(now), goldUntil: import_firestore.Timestamp.fromMillis(now + WELCOME_GOLD_DAYS * DAY), "settings.pigeonColor": "gold" } : {}
+    });
+    g.days.forEach((d) => g.claimed.add(d));
+    out = { pigeons: g.pigeons, pack: g.pack, gold: g.pack, goldDays: WELCOME_GOLD_DAYS, postman: g.days.includes(7), ...nextGift(g.day, g.claimed) };
   });
-  if (out.pigeons > 0) logger.info("welcome reward", { uid, ...out });
+  if (out.pigeons > 0) logger.info("gift opened", { uid, ...out });
   return out;
 });
 
@@ -405,8 +413,8 @@ var initUser = onCall(async (req) => {
         fcm: [],
         rand: Math.random(),
         createdAt: import_firestore.Timestamp.now(),
-        settings: { notif: true, sound: true, showCity: true, calls: "all", ghost: false, hideRead: false, badge: true, priority: false, pigeonColor: "gold" },
-        ...welcomePack()
+        settings: { notif: true, sound: true, showCity: true, calls: "all", ghost: false, hideRead: false, badge: true, priority: false },
+        ...welcomeStart()
       });
     } else tx.update(ref, base2);
     tx.set(db().doc(`profiles/${uid}`), {
@@ -853,7 +861,7 @@ var myStats = onCall(async (req) => {
   if (km >= 1e4) earned.push("km_10k");
   if (chatsQ.size >= 10) earned.push("chats_10");
   const me = userSnap.data() ?? {};
-  if (me.welcomeAt) earned.push("welcome");
+  if (me.welcomeOpened) earned.push("welcome");
   if (Array.isArray(me.welcomeDays) && me.welcomeDays.includes(7)) earned.push("postman");
   return {
     sent: sentQ.size,
@@ -2130,7 +2138,8 @@ var handlers = {
   adminSupportReply,
   myInvite,
   redeemInvite,
-  welcomeCheckIn
+  welcomeCheckIn,
+  openGift
 };
 
 // src/limits.ts
@@ -2154,6 +2163,7 @@ var CALL_LIMITS = {
   myInvite: [30, 600],
   redeemInvite: [5, 3600],
   welcomeCheckIn: [30, 3600],
+  openGift: [20, 3600],
   setChatTtl: [20, 3600],
   countryFact: [60, 3600],
   adminChat: [60, 3600]

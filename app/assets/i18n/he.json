@@ -475,16 +475,15 @@
  "time_pm": "PM",
  "ach_welcome": "הטיסה הראשונה",
  "ach_postman": "דוור",
- "welcome_title": "ברוכים הבאים לזאג'ל!",
- "welcome_pigeons": "{n} יונים במתנה, מעבר ליונים היומיות",
  "welcome_gold": "יונת זהב ל-{days} הימים הראשונים",
  "welcome_stamp": "תג \"הטיסה הראשונה\" בדרכון שלך",
- "welcome_week": "פתחו את זאג'ל בשבוע הראשון לעוד מתנות:",
  "welcome_day": "יום {day}: עוד {n} יונים",
  "welcome_day_postman": "יום {day}: {n} יונים ותג הדוור",
  "welcome_ok": "בואו נעוף",
- "gift_today_title": "המתנה של היום!",
  "gift_today_pigeons": "נוספו {n}+ יוני מתנה",
  "gift_today_postman": "זכית בתג הדוור 📮",
- "gift_next": "המתנה הבאה ביום {day}: {n} יונים"
+ "gift_next": "המתנה הבאה ביום {day}: {n} יונים",
+ "gift_box_welcome": "מתנת ברוכים הבאים בשבילך!",
+ "gift_box_day": "מתנת יום {day}!",
+ "gift_box_tap": "הקישו על הקופסה כדי לפתוח"
 }

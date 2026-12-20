@@ -243,7 +243,7 @@ export const myStats = onCall(async req => {
   if (km >= 10000) earned.push('km_10k');
   if (chatsQ.size >= 10) earned.push('chats_10');
   const me = userSnap.data() ?? {};
-  if (me.welcomeAt) earned.push('welcome');
+  if (me.welcomeOpened) earned.push('welcome');
   if (Array.isArray(me.welcomeDays) && me.welcomeDays.includes(7)) earned.push('postman');
   return {
     sent: sentQ.size, received, countries: sentCountries.size, km: Math.round(km), chats: chatsQ.size, langs: langs.size,

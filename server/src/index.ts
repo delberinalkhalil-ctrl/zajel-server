@@ -9,7 +9,7 @@ import { blockUser, unblockUser, reportUser } from './safety';
 import { logError } from './errors';
 import { supportSend, supportRead, adminSupportList, adminSupportThread, adminSupportReply } from './support';
 import { myInvite, redeemInvite } from './invites';
-import { welcomeCheckIn } from './welcome';
+import { openGift, welcomeCheckIn } from './welcome';
 import { countryFact } from './facts';
 import {
   adminMe, adminStats, adminReports, adminUser, adminChat, adminAction, adminLog, adminErrors, adminSetRole, adminRoles, adminAnnounce,
@@ -28,6 +28,6 @@ export const handlers: Record<string, Handler> = {
   adminMe, adminStats, adminReports, adminUser, adminChat, adminAction, adminLog, adminErrors, adminSetRole, adminRoles, adminAnnounce,
   adminGrant, adminFind,
   supportSend, supportRead, adminSupportList, adminSupportThread, adminSupportReply,
-  myInvite, redeemInvite, welcomeCheckIn,
+  myInvite, redeemInvite, welcomeCheckIn, openGift,
 };
 export { pigeonClock, vipExpiry } from './jobs';
