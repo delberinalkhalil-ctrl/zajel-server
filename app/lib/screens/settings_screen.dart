@@ -285,7 +285,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: InkWell(
                         customBorder: const CircleBorder(),
                         onTap: () {
-                          if (c.$1 == 'gold' && !vip) {
+                          if (c.$1 == 'gold' && !me.gold) {
                             showInfo(context, context.t('vip_locked'));
                             return;
                           }
@@ -299,7 +299,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             color: c.$2,
                             border: Border.all(color: me.pigeonColor == c.$1 ? kGold : Colors.white24, width: me.pigeonColor == c.$1 ? 3 : 1),
                           ),
-                          child: c.$1 == 'gold' && !vip
+                          child: c.$1 == 'gold' && !me.gold
                               ? const Icon(Icons.lock, size: 18, color: kNight)
                               : me.pigeonColor == c.$1
                                   ? Icon(Icons.check, size: 20, color: c.$1 == 'white' ? kNight : Colors.white)

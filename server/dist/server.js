@@ -255,6 +255,62 @@ async function getUser(uid) {
 }
 var publicCity = (u) => u.settings?.showCity === false ? "" : u.city ?? "";
 
+// src/welcome.ts
+var WELCOME_GIFT = 10;
+var WELCOME_GOLD_DAYS = 7;
+var WELCOME_DAYS = { 2: 2, 4: 3, 7: 5 };
+var DAY = 864e5;
+function welcomePack(now = Date.now()) {
+  return {
+    giftPigeons: WELCOME_GIFT,
+    welcomeAt: import_firestore.Timestamp.fromMillis(now),
+    goldUntil: import_firestore.Timestamp.fromMillis(now + WELCOME_GOLD_DAYS * DAY),
+    welcomeDays: []
+  };
+}
+var hasGold = (u) => {
+  const g = u.goldUntil;
+  return !!g && g.toMillis() > Date.now();
+};
+function welcomeDay(u, now = Date.now()) {
+  const at = u.welcomeAt?.toMillis?.();
+  if (!at) return 0;
+  return Math.floor((now - at) / DAY) + 1;
+}
+var welcomeCheckIn = onCall(async (req) => {
+  const uid = requireUid(req);
+  const ref = db().doc(`users/${uid}`);
+  let out = { rewards: [] };
+  await db().runTransaction(async (tx) => {
+    const s = await tx.get(ref);
+    if (!s.exists) fail("no_profile");
+    const u = s.data();
+    const day = welcomeDay(u);
+    if (!day) {
+      out = { rewards: [], active: false };
+      return;
+    }
+    const claimed = new Set(u.welcomeDays ?? []);
+    const due = Object.keys(WELCOME_DAYS).map(Number).filter((d) => d <= day && day <= 7 + 3 && !claimed.has(d));
+    const pigeons = due.reduce((a, d) => a + WELCOME_DAYS[d], 0);
+    if (due.length) {
+      tx.update(ref, { giftPigeons: import_firestore.FieldValue.increment(pigeons), welcomeDays: import_firestore.FieldValue.arrayUnion(...due) });
+      due.forEach((d) => claimed.add(d));
+    }
+    const next = Object.keys(WELCOME_DAYS).map(Number).find((d) => d > day && !claimed.has(d));
+    out = {
+      active: day <= 7,
+      day,
+      rewards: due.map((d) => ({ day: d, pigeons: WELCOME_DAYS[d] })),
+      pigeons,
+      postman: due.includes(7),
+      ...next ? { nextDay: next, nextPigeons: WELCOME_DAYS[next] } : {}
+    };
+  });
+  if (out.pigeons > 0) logger.info("welcome reward", { uid, ...out });
+  return out;
+});
+
 // src/geo.ts
 function distanceKm(a, b) {
   const R = 6371, d = Math.PI / 180;
@@ -349,7 +405,8 @@ var initUser = onCall(async (req) => {
         fcm: [],
         rand: Math.random(),
         createdAt: import_firestore.Timestamp.now(),
-        settings: { notif: true, sound: true, showCity: true, calls: "all", ghost: false, hideRead: false, badge: true, priority: false }
+        settings: { notif: true, sound: true, showCity: true, calls: "all", ghost: false, hideRead: false, badge: true, priority: false, pigeonColor: "gold" },
+        ...welcomePack()
       });
     } else tx.update(ref, base2);
     tx.set(db().doc(`profiles/${uid}`), {
@@ -404,7 +461,7 @@ var updateProfile = onCall(async (req) => {
         if (!EFFECTS.includes(v)) bad("bad_setting");
       } else if (k === "pigeonColor") {
         if (!PIGEON_COLORS.includes(v)) bad("bad_setting");
-        if (v === "gold" && !isVip(u)) bad("vip_only");
+        if (v === "gold" && !isVip(u) && !hasGold(u)) bad("vip_only");
       } else if (typeof v !== "boolean") bad("bad_setting");
       if (VIP_ONLY.has(k) && v === true && !isVip(u)) bad("vip_only");
       priv[`settings.${k}`] = v;
@@ -742,11 +799,12 @@ var catchPigeon = onCall(async (req) => {
 var myStats = onCall(async (req) => {
   const uid = requireUid(req);
   const pigeons = db().collection("pigeons");
-  const [sentQ, gotQ, chatsQ, prof] = await Promise.all([
+  const [sentQ, gotQ, chatsQ, prof, userSnap] = await Promise.all([
     pigeons.where("from", "==", uid).select("status", "toCountry", "toCountryName", "toCity", "toLang", "km", "createdAt", "landedAt").limit(5e3).get(),
     pigeons.where("toUid", "==", uid).select("status", "fromCountry", "fromCountryName", "fromLang", "createdAt", "landedAt").limit(5e3).get(),
     db().collection("chats").where("members", "array-contains", uid).select("createdAt").limit(1e3).get(),
-    db().doc(`profiles/${uid}`).get()
+    db().doc(`profiles/${uid}`).get(),
+    db().doc(`users/${uid}`).get()
   ]);
   const stamps = /* @__PURE__ */ new Map();
   const stamp = (c, name, at, dir2) => {
@@ -794,6 +852,9 @@ var myStats = onCall(async (req) => {
   if (pr.photoUrl && pr.bio) earned.push("profile_full");
   if (km >= 1e4) earned.push("km_10k");
   if (chatsQ.size >= 10) earned.push("chats_10");
+  const me = userSnap.data() ?? {};
+  if (me.welcomeAt) earned.push("welcome");
+  if (Array.isArray(me.welcomeDays) && me.welcomeDays.includes(7)) earned.push("postman");
   return {
     sent: sentQ.size,
     received,
@@ -2068,7 +2129,8 @@ var handlers = {
   adminSupportThread,
   adminSupportReply,
   myInvite,
-  redeemInvite
+  redeemInvite,
+  welcomeCheckIn
 };
 
 // src/limits.ts
@@ -2091,6 +2153,7 @@ var CALL_LIMITS = {
   supportSend: [20, 3600],
   myInvite: [30, 600],
   redeemInvite: [5, 3600],
+  welcomeCheckIn: [30, 3600],
   setChatTtl: [20, 3600],
   countryFact: [60, 3600],
   adminChat: [60, 3600]

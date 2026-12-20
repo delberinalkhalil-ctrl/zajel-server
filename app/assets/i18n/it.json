@@ -472,5 +472,19 @@
  "arrival_time_there": "ora approssimativa lì",
  "arrival_read": "Leggi la lettera",
  "time_am": "AM",
- "time_pm": "PM"
+ "time_pm": "PM",
+ "ach_welcome": "Primo volo",
+ "ach_postman": "Postino",
+ "welcome_title": "Benvenuto su Zajel!",
+ "welcome_pigeons": "{n} piccioni in regalo, oltre a quelli giornalieri",
+ "welcome_gold": "Un piccione d'oro per i primi {days} giorni",
+ "welcome_stamp": "Il distintivo «Primo volo» nel tuo passaporto",
+ "welcome_week": "Apri Zajel nella prima settimana per avere di più:",
+ "welcome_day": "Giorno {day}: altri {n} piccioni",
+ "welcome_day_postman": "Giorno {day}: {n} piccioni e il distintivo Postino",
+ "welcome_ok": "Si vola",
+ "gift_today_title": "Regalo di oggi!",
+ "gift_today_pigeons": "+{n} piccioni in regalo aggiunti",
+ "gift_today_postman": "Hai ottenuto il distintivo Postino 📮",
+ "gift_next": "Prossimo regalo il giorno {day}: {n} piccioni"
 }

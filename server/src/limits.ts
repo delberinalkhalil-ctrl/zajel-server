@@ -21,6 +21,7 @@ export const CALL_LIMITS: Record<string, [number, number]> = {
   supportSend: [20, 3600],
   myInvite: [30, 600],
   redeemInvite: [5, 3600],
+  welcomeCheckIn: [30, 3600],
   setChatTtl: [20, 3600],
   countryFact: [60, 3600],
   adminChat: [60, 3600],

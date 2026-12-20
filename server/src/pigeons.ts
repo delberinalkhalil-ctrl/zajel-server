@@ -191,11 +191,12 @@ export const ACHIEVEMENTS = ['first_pigeon', 'countries_5', 'langs_5', 'profile_
 export const myStats = onCall(async req => {
   const uid = requireUid(req);
   const pigeons = db().collection('pigeons');
-  const [sentQ, gotQ, chatsQ, prof] = await Promise.all([
+  const [sentQ, gotQ, chatsQ, prof, userSnap] = await Promise.all([
     pigeons.where('from', '==', uid).select('status', 'toCountry', 'toCountryName', 'toCity', 'toLang', 'km', 'createdAt', 'landedAt').limit(5000).get(),
     pigeons.where('toUid', '==', uid).select('status', 'fromCountry', 'fromCountryName', 'fromLang', 'createdAt', 'landedAt').limit(5000).get(),
     db().collection('chats').where('members', 'array-contains', uid).select('createdAt').limit(1000).get(),
     db().doc(`profiles/${uid}`).get(),
+    db().doc(`users/${uid}`).get(),
   ]);
   const stamps = new Map<string, { c: string; name: string; at: number; dir: 'out' | 'in' }>();
   const stamp = (c: unknown, name: unknown, at: number, dir: 'out' | 'in') => {
@@ -241,6 +242,9 @@ export const myStats = onCall(async req => {
   if (pr.photoUrl && pr.bio) earned.push('profile_full');
   if (km >= 10000) earned.push('km_10k');
   if (chatsQ.size >= 10) earned.push('chats_10');
+  const me = userSnap.data() ?? {};
+  if (me.welcomeAt) earned.push('welcome');
+  if (Array.isArray(me.welcomeDays) && me.welcomeDays.includes(7)) earned.push('postman');
   return {
     sent: sentQ.size, received, countries: sentCountries.size, km: Math.round(km), chats: chatsQ.size, langs: langs.size,
     stamps: [...stamps.values()].sort((a, b) => a.at - b.at),

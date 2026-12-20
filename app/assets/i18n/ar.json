@@ -472,5 +472,19 @@
  "arrival_time_there": "الوقت هناك تقريباً",
  "arrival_read": "اقرأ الرسالة",
  "time_am": "ص",
- "time_pm": "م"
+ "time_pm": "م",
+ "ach_welcome": "الرحلة الأولى",
+ "ach_postman": "ساعي البريد",
+ "welcome_title": "أهلاً بك في زاجل!",
+ "welcome_pigeons": "{n} حمامات هدية فوق حماماتك اليومية",
+ "welcome_gold": "حمامة ذهبية لأول {days} أيام",
+ "welcome_stamp": "وسام «الرحلة الأولى» في جوازك",
+ "welcome_week": "افتح زاجل خلال أسبوعك الأول لتحصل على المزيد:",
+ "welcome_day": "اليوم {day}: {n} حمامات إضافية",
+ "welcome_day_postman": "اليوم {day}: {n} حمامات ووسام ساعي البريد",
+ "welcome_ok": "لنطِر",
+ "gift_today_title": "هدية اليوم!",
+ "gift_today_pigeons": "أُضيفت +{n} حمامات هدية",
+ "gift_today_postman": "حصلت على وسام ساعي البريد 📮",
+ "gift_next": "الهدية القادمة في اليوم {day}: {n} حمامات"
 }

@@ -6,6 +6,7 @@ import { env } from './runtime';
 import { onCall } from './runtime';
 import { START_POINTS, isLang, FREE_PIGEONS_PER_DAY } from './config';
 import { bad, db, FieldValue, getUser, isVip, publicCity, requireUid, Timestamp, todayUtc, UserDoc } from './common';
+import { hasGold, welcomePack } from './welcome';
 import { coarse, validLatLon } from './geo';
 import { normalize } from './moderation';
 
@@ -47,7 +48,8 @@ export const initUser = onCall(async req => {
       tx.set(ref, {
         ...base, points: START_POINTS, vipUntil: null, vipActive: false, freeDate: todayUtc(), freeLeft: FREE_PIGEONS_PER_DAY,
         receiving: true, banned: false, blocked: [], fcm: [], rand: Math.random(), createdAt: Timestamp.now(),
-        settings: { notif: true, sound: true, showCity: true, calls: 'all', ghost: false, hideRead: false, badge: true, priority: false },
+        settings: { notif: true, sound: true, showCity: true, calls: 'all', ghost: false, hideRead: false, badge: true, priority: false, pigeonColor: 'gold' },
+        ...welcomePack(),
       });
     } else tx.update(ref, base);
     tx.set(db().doc(`profiles/${uid}`), {
@@ -92,7 +94,7 @@ export const updateProfile = onCall(async req => {
       const v = d.settings[k];
       if (k === 'calls') { if (!['all', 'ten', 'none'].includes(v)) bad('bad_setting'); }
       else if (k === 'effects') { if (!EFFECTS.includes(v)) bad('bad_setting'); }
-      else if (k === 'pigeonColor') { if (!PIGEON_COLORS.includes(v)) bad('bad_setting'); if (v === 'gold' && !isVip(u)) bad('vip_only'); }
+      else if (k === 'pigeonColor') { if (!PIGEON_COLORS.includes(v)) bad('bad_setting'); if (v === 'gold' && !isVip(u) && !hasGold(u)) bad('vip_only'); }
       else if (typeof v !== 'boolean') bad('bad_setting');
       if (VIP_ONLY.has(k) && v === true && !isVip(u)) bad('vip_only');
       priv[`settings.${k}`] = v;

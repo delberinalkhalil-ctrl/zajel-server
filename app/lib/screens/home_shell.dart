@@ -13,6 +13,7 @@ import '../core/push.dart';
 import '../core/session.dart';
 import '../widgets/arrival_dialog.dart';
 import '../widgets/common.dart';
+import '../widgets/welcome_gift.dart';
 import 'calls.dart';
 import 'chat_screen.dart';
 import 'chats_screen.dart';
@@ -82,6 +83,10 @@ class _HomeShellState extends State<HomeShell> {
     Push.pending.addListener(_onPush);
     // Lets the people I chat with see my local time.
     Api.call('updateProfile', {'tz': DateTime.now().timeZoneOffset.inMinutes}).ignore();
+    // Welcome pack on the first day, and the first-week gifts when they are due.
+    Future.delayed(const Duration(seconds: 2), () {
+      if (mounted) runWelcomeCheckIn(context);
+    });
   }
 
   @override

@@ -55,6 +55,9 @@ class Me {
   /// Extra pigeons given by the Zajel team, used after the daily free ones.
   int get giftPigeons => (d['giftPigeons'] as num?)?.toInt() ?? 0;
   bool get vip => vipUntil != null && vipUntil!.isAfter(DateTime.now());
+  /// New accounts fly the gold pigeon for their first week.
+  DateTime? get goldUntil => _ts(d['goldUntil']);
+  bool get gold => vip || (goldUntil != null && goldUntil!.isAfter(DateTime.now()));
   int get freeToday =>
       _s(d['freeDate']) == todayUtc() ? ((d['freeLeft'] as num?)?.toInt() ?? 0) : (Cfg.storeEnabled ? Cfg.freePerDay : Cfg.freeModeDailyPigeons);
   bool get receiving => d['receiving'] != false;
@@ -65,10 +68,10 @@ class Me {
   String get calls => settings['calls'] is String ? settings['calls'] as String : 'all';
   /// Globe animation level: full, light (fewer particles, no clouds) or off (still picture).
   String get effects => settings['effects'] is String ? settings['effects'] as String : 'full';
-  /// Colour of my 3D pigeon (white, black, blue, gold). Gold only while VIP.
+  /// Colour of my 3D pigeon (white, black, blue, gold). Gold only while VIP or in the welcome week.
   String get pigeonColor {
     final c = settings['pigeonColor'] is String ? settings['pigeonColor'] as String : 'white';
-    return c == 'gold' && !vip ? 'white' : c;
+    return c == 'gold' && !gold ? 'white' : c;
   }
   /// Optional, private: used only to match pigeons when [genderMatch] is on.
   String get gender => _s(d['gender']);

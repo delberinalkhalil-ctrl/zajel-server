@@ -472,5 +472,19 @@
  "arrival_time_there": "about the time there",
  "arrival_read": "Read the letter",
  "time_am": "AM",
- "time_pm": "PM"
+ "time_pm": "PM",
+ "ach_welcome": "First flight",
+ "ach_postman": "Postman",
+ "welcome_title": "Welcome to Zajel!",
+ "welcome_pigeons": "{n} gift pigeons, on top of your daily ones",
+ "welcome_gold": "A gold pigeon for your first {days} days",
+ "welcome_stamp": "The \"First flight\" badge in your passport",
+ "welcome_week": "Open Zajel during your first week for more:",
+ "welcome_day": "Day {day}: {n} more pigeons",
+ "welcome_day_postman": "Day {day}: {n} pigeons and the Postman badge",
+ "welcome_ok": "Let's fly",
+ "gift_today_title": "Today's gift!",
+ "gift_today_pigeons": "+{n} gift pigeons added",
+ "gift_today_postman": "You earned the Postman badge 📮",
+ "gift_next": "Next gift on day {day}: {n} pigeons"
 }

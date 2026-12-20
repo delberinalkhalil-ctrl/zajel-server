@@ -113,3 +113,16 @@ test('limits: one person cannot flood calls, and uploads are capped per day', as
   t += 864e5;
   assert.equal(l.addBytes('a', 100), true, 'a new day starts fresh');
 });
+
+test('welcome week: day counting and pack', async () => {
+  const { welcomeDay, welcomePack, WELCOME_GIFT, WELCOME_DAYS } = await import('../welcome');
+  const now = Date.UTC(2026, 11, 20, 12);
+  const pack = welcomePack(now);
+  assert.equal(pack.giftPigeons, WELCOME_GIFT);
+  assert.equal(pack.goldUntil.toMillis() - now, 7 * 864e5);
+  assert.equal(welcomeDay(pack as any, now), 1);
+  assert.equal(welcomeDay(pack as any, now + 864e5), 2);
+  assert.equal(welcomeDay(pack as any, now + 6.5 * 864e5), 7);
+  assert.equal(welcomeDay({} as any, now), 0);
+  assert.deepEqual(Object.keys(WELCOME_DAYS).map(Number), [2, 4, 7]);
+});

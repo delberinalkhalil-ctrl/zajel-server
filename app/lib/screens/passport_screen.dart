@@ -26,6 +26,8 @@ const kAchievements = {
   'profile_full': Icons.badge_outlined,
   'km_10k': Icons.flight_takeoff,
   'chats_10': Icons.forum_outlined,
+  'welcome': Icons.card_giftcard,
+  'postman': Icons.local_post_office_outlined,
 };
 
 class _PassportScreenState extends State<PassportScreen> {

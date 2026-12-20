@@ -472,5 +472,19 @@
  "arrival_time_there": "dema li wir bi qasî",
  "arrival_read": "Nameyê bixwîne",
  "time_am": "BN",
- "time_pm": "PN"
+ "time_pm": "PN",
+ "ach_welcome": "Firîna yekem",
+ "ach_postman": "Postevan",
+ "welcome_title": "Bi xêr hatî Zajelê!",
+ "welcome_pigeons": "{n} kevokên diyarî, ji bilî yên rojane",
+ "welcome_gold": "Kevokeke zêrîn ji bo {days} rojên pêşî",
+ "welcome_stamp": "Nîşana \"Firîna yekem\" di pasaporta te de",
+ "welcome_week": "Di hefteya xwe ya pêşî de Zajelê veke da ku zêdetir bistînî:",
+ "welcome_day": "Roja {day}: {n} kevokên din",
+ "welcome_day_postman": "Roja {day}: {n} kevok û nîşana Postevan",
+ "welcome_ok": "Em bifirin",
+ "gift_today_title": "Diyariya îro!",
+ "gift_today_pigeons": "+{n} kevokên diyarî hatin zêdekirin",
+ "gift_today_postman": "Te nîşana Postevan qezenc kir 📮",
+ "gift_next": "Diyariya din roja {day}: {n} kevok"
 }
