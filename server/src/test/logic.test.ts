@@ -132,3 +132,17 @@ test('welcome week: day counting and what the gift box holds', async () => {
   assert.deepEqual(g.days, [7]); assert.equal(g.pigeons, 5);
   assert.equal(giftsDue(u, now + 12 * 864e5).pigeons, 0);   // too late
 });
+
+test('translation: the real language of a message, not only the app language', async () => {
+  const { guessSource, AUTO } = await import('../translate');
+  assert.equal(guessSource('Merhaba, nasılsın?', 'en'), 'en');      // Latin text, Latin app language: trust the hint
+  assert.equal(guessSource('Merhaba, nasılsın?', 'ar'), AUTO);      // Latin text from an Arabic app: detect
+  assert.equal(guessSource('مرحبا كيف حالك', 'en'), 'ar');
+  assert.equal(guessSource('سلام، چطوری؟', 'en'), 'fa');
+  assert.equal(guessSource('Привіт, як справи? Їжак', 'en'), 'uk');
+  assert.equal(guessSource('Привет, как дела?', 'tr'), 'ru');
+  assert.equal(guessSource('你好，你好吗', 'en'), 'zh');
+  assert.equal(guessSource('こんにちは、元気ですか', 'en'), AUTO);
+  assert.equal(guessSource('안녕하세요', 'ar'), AUTO);
+  assert.equal(guessSource('😊👍', 'tr'), 'tr');
+});

@@ -910,7 +910,7 @@ async function myMemory(text, from, to) {
   for (const c of chunks(text)) {
     const u = new URL("https://api.mymemory.translated.net/get");
     u.searchParams.set("q", c);
-    u.searchParams.set("langpair", `${MM[from] ?? from}|${MM[to] ?? to}`);
+    u.searchParams.set("langpair", `${from === AUTO ? "Autodetect" : MM[from] ?? from}|${MM[to] ?? to}`);
     const email = env("MYMEMORY_EMAIL");
     if (email) u.searchParams.set("de", email);
     const { json: j } = await httpJson(u, { timeoutMs: 8e3 });
@@ -927,7 +927,7 @@ async function deepl(text, from, to) {
     method: "POST",
     timeoutMs: 8e3,
     headers: { Authorization: `DeepL-Auth-Key ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ text: [text], target_lang: to === "pt" ? "PT-BR" : to === "zh" ? "ZH-HANS" : to.toUpperCase(), source_lang: from.toUpperCase() })
+    body: JSON.stringify({ text: [text], target_lang: to === "pt" ? "PT-BR" : to === "zh" ? "ZH-HANS" : to.toUpperCase(), ...from === AUTO ? {} : { source_lang: from.toUpperCase() } })
   });
   if (!j?.translations?.[0]) throw new Error("deepl " + status);
   return j.translations[0].text;
@@ -937,28 +937,54 @@ async function google(text, from, to) {
     method: "POST",
     timeoutMs: 8e3,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ q: text, source: from === "zh" ? "zh-CN" : from, target: to === "zh" ? "zh-CN" : to, format: "text" })
+    body: JSON.stringify({ q: text, ...from === AUTO ? {} : { source: from === "zh" ? "zh-CN" : from }, target: to === "zh" ? "zh-CN" : to, format: "text" })
   });
   const t = j?.data?.translations?.[0]?.translatedText;
   if (!t) throw new Error("google " + status);
   return t;
 }
 var engine = () => env("GOOGLE_TRANSLATE_KEY") ? google : env("DEEPL_KEY") ? deepl : myMemory;
+var AUTO = "auto";
+var LATIN = /* @__PURE__ */ new Set(["en", "fr", "tr", "es", "pt", "ku", "de", "it"]);
+function guessSource(text, hint) {
+  const letters = text.replace(/[\s\d\p{P}\p{S}]/gu, "");
+  if (!letters) return hint || AUTO;
+  const share = (re) => (letters.match(re) ?? []).length / letters.length;
+  const h = hint || "";
+  if (share(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/g) > 0.5)
+    return ["ar", "fa"].includes(h) ? h : /[پچژگڤڕۆێە]/.test(text) ? /[ڕۆێە]/.test(text) ? AUTO : "fa" : "ar";
+  if (share(/[\u0590-\u05FF]/g) > 0.5) return "he";
+  if (share(/[\u0900-\u097F]/g) > 0.5) return "hi";
+  if (share(/[\u3040-\u30FF]/g) > 0.1) return AUTO;
+  if (share(/[\uAC00-\uD7AF\u1100-\u11FF]/g) > 0.5) return AUTO;
+  if (share(/[\u4E00-\u9FFF]/g) > 0.5) return "zh";
+  if (share(/[\u0400-\u04FF]/g) > 0.5) return ["ru", "uk"].includes(h) ? h : /[іїєґ]/i.test(text) ? "uk" : "ru";
+  if (share(/[A-Za-z\u00C0-\u024F]/g) > 0.5) return LATIN.has(h) ? h : AUTO;
+  return h || AUTO;
+}
+var same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 async function translateAll(text, targets, from) {
-  const src = from || "und";
+  let src = guessSource(text, from);
   const out = {};
   for (const t of [...new Set(targets)]) {
-    if (t === src || src === "und") {
+    if (t === src) {
       out[t] = text;
       continue;
     }
     try {
-      out[t] = await engine()(text, src, t);
+      let r2 = await engine()(text, src, t);
+      if (src !== AUTO && same(r2, text) && text.length > 3) r2 = await engine()(text, AUTO, t);
+      out[t] = r2;
     } catch (e) {
-      logger.warn("translate failed", t, String(e));
-      out[t] = text;
+      logger.warn("translate failed", src, t, String(e));
+      try {
+        out[t] = src === AUTO ? text : await engine()(text, AUTO, t);
+      } catch {
+        out[t] = text;
+      }
     }
   }
+  if (src === AUTO) src = from || "und";
   return { src, tr: out };
 }
 
