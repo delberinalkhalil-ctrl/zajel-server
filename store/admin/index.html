@@ -43,6 +43,9 @@
   dialog::backdrop { background:#000a; }
   #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--gold); color:var(--night); padding:8px 16px; border-radius:999px; display:none; }
   pre { white-space:pre-wrap; word-break:break-word; font-size:12px; color:var(--muted); margin:4px 0 0; }
+.accgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0}
+.acc{background:#ffffff0d;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.acc b{font-size:15px}.goldtxt{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -202,10 +205,30 @@ async function userCard(uid) {
   const st = u.banned ? '<span class="tag red">موقوف</span>' : u.restrictedUntil && u.restrictedUntil > Date.now() ? `<span class="tag gold">مقيّد حتى ${when(u.restrictedUntil)}</span>` : '<span class="tag ok">نشط</span>';
   return `<h3 style="margin-top:0">${esc(u.name)} <span class="muted">${esc(u.country)}</span> ${st}${u.review ? ' <span class="tag red">بانتظار مراجعة</span>' : ''}</h3>
     <p class="muted">انضم ${when(u.createdAt)} · آخر نشاط ${when(u.lastActive)} · تحذيرات: ${u.warnings} · اللغة: ${esc(u.lang)}</p>
-    <p class="muted">🕊️ زواجل هدية: ${u.giftPigeons} · نقاط: ${u.points} · VIP: ${u.vipUntil ? 'حتى ' + when(u.vipUntil) : 'لا'}</p>
+    ${accountBox(u)}
     <p class="muted" style="font-size:12px">${esc(uid)}</p>
     <table>${u.reports.map(r => `<tr><td>${esc(REASONS[r.reason] || r.reason)}</td><td>${when(r.at)}</td><td><span class="tag">${esc(r.status)}</span></td></tr>`).join('')}</table>
     ${RANK[role] >= 2 ? grantForm(uid, !!u.vipUntil) + actionForm(uid, '') : ''}`;
+}
+const COLORS_AR = { white: 'أبيض', black: 'أسود', blue: 'أزرق', gold: 'ذهبي' };
+function accountBox(u) {
+  const cell = (k, v, cls = '') => `<div class="acc"><span class="muted">${k}</span><b class="${cls}">${v}</b></div>`;
+  return `<div class="accgrid">
+    ${cell('🕊️ زواجل اليوم', u.vipUntil ? 'غير محدود' : `${u.freeToday ?? '–'} من ${u.freePerDay ?? '–'}`)}
+    ${cell('🎁 زواجل هدية', u.giftPigeons, u.giftPigeons ? 'goldtxt' : '')}
+    ${cell('⭐ نقاط', u.points)}
+    ${cell('👑 VIP', u.vipUntil ? 'حتى ' + when(u.vipUntil) : 'لا', u.vipUntil ? 'goldtxt' : '')}
+    ${cell('✨ الحمامة الذهبية', u.goldUntil ? 'حتى ' + when(u.goldUntil) : (u.vipUntil ? 'مع VIP' : 'لا'))}
+    ${cell('🎨 لون الحمامة', COLORS_AR[u.pigeonColor] || esc(u.pigeonColor || ''))}
+    ${cell('📤 زواجل أرسلها', u.sent ?? '–')}
+    ${cell('📥 زواجل وصلته', u.received ?? '–')}
+    ${cell('💬 محادثات', u.chats ?? '–')}
+    ${cell('💌 دعوات', `${u.invites ?? 0}${u.inviteCode ? ' · الرمز ' + esc(u.inviteCode) : ''}`)}
+    ${cell('🎁 صندوق الترحيب', u.welcomeOpened ? 'فُتح ' + when(u.welcomeOpened) : 'لم يُفتح')}
+    ${cell('📅 هدايا الأسبوع الأول', (u.welcomeDays || []).length ? 'الأيام ' + u.welcomeDays.join('، ') : '—')}
+    ${cell('📍 المدينة', esc(u.city || '—'))}
+    ${cell('🙋 مدعو من', u.invitedBy ? esc(u.invitedBy.slice(0, 8)) : '—')}
+  </div>`;
 }
 function grantForm(uid, vip) {
   return `<div class="card" style="margin-top:12px"><h4 style="margin:0 0 8px;color:var(--gold)">🎁 منح</h4><div class="row">

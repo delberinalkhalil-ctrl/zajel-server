@@ -1632,9 +1632,35 @@ var adminUser = onCall(async (req) => {
     giftPigeons: u.giftPigeons ?? 0,
     points: u.points ?? 0,
     vipUntil: isVip(u) ? ms(u.vipUntil) : null,
+    ...await accountDetails(uid, u),
     reports: reports.docs.map((d) => ({ id: d.id, reason: d.data().reason, at: ms(d.data().at), status: d.data().status ?? "open" }))
   };
 });
+async function accountDetails(uid, u) {
+  const x = u;
+  const count = (q) => q.count().get().then((r2) => r2.data().count).catch(() => null);
+  const [sent, received, chats] = await Promise.all([
+    count(db().collection("pigeons").where("from", "==", uid)),
+    count(db().collection("pigeons").where("toUid", "==", uid)),
+    count(db().collection("chats").where("members", "array-contains", uid))
+  ]);
+  const goldUntil = x.goldUntil?.toMillis?.() ?? null;
+  return {
+    freeToday: u.freeDate === todayUtc() ? u.freeLeft ?? 0 : FREE_PIGEONS_PER_DAY,
+    freePerDay: FREE_PIGEONS_PER_DAY,
+    goldUntil: goldUntil && goldUntil > Date.now() ? goldUntil : null,
+    pigeonColor: x.settings?.pigeonColor ?? "white",
+    invites: x.invites ?? 0,
+    inviteCode: x.inviteCode ?? null,
+    invitedBy: x.invitedBy ?? null,
+    welcomeOpened: x.welcomeOpened ? ms(x.welcomeOpened) : null,
+    welcomeDays: x.welcomeDays ?? [],
+    city: u.city ?? "",
+    sent,
+    received,
+    chats
+  };
+}
 var adminChat = onCall(async (req) => {
   const me = await needRole(req, "mod");
   const reportId = String(req.data?.reportId ?? "");

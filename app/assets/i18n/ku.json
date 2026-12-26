@@ -485,5 +485,17 @@
  "gift_next": "Diyariya din roja {day}: {n} kevok",
  "gift_box_welcome": "Diyariyeke bi xêrhatinê ji bo te!",
  "gift_box_day": "Diyariya roja {day}!",
- "gift_box_tap": "Ji bo vekirinê li qutiyê bitikîne"
+ "gift_box_tap": "Ji bo vekirinê li qutiyê bitikîne",
+ "acc_title": "Hesabê min",
+ "acc_today": "Kevokên belaş ên îro",
+ "acc_unlimited": "Bêsînor",
+ "acc_of": "{n} ji {max}",
+ "acc_gift": "Kevokên diyarî",
+ "acc_points": "Xal",
+ "acc_until": "heta {date}",
+ "acc_none": "Ne çalak",
+ "acc_gold": "Kevoka zêrîn",
+ "acc_invites": "Hevalên vexwendî",
+ "acc_perks": "Avantajên te yên VIP",
+ "acc_gift_note": "Kevokên diyarî piştî ku kevokên belaş ên îro biqedin tên bikaranîn."
 }

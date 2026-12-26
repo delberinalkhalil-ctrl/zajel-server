@@ -485,5 +485,17 @@
  "gift_next": "Nächstes Geschenk an Tag {day}: {n} Tauben",
  "gift_box_welcome": "Ein Willkommensgeschenk für dich!",
  "gift_box_day": "Geschenk von Tag {day}!",
- "gift_box_tap": "Tippe auf die Schachtel, um sie zu öffnen"
+ "gift_box_tap": "Tippe auf die Schachtel, um sie zu öffnen",
+ "acc_title": "Mein Konto",
+ "acc_today": "Freie Tauben heute",
+ "acc_unlimited": "Unbegrenzt",
+ "acc_of": "{n} von {max}",
+ "acc_gift": "Geschenktauben",
+ "acc_points": "Punkte",
+ "acc_until": "bis {date}",
+ "acc_none": "Nicht aktiv",
+ "acc_gold": "Goldene Taube",
+ "acc_invites": "Eingeladene Freunde",
+ "acc_perks": "Deine VIP-Vorteile",
+ "acc_gift_note": "Geschenktauben werden genutzt, wenn die freien Tauben des Tages aufgebraucht sind."
 }

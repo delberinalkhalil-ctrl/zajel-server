@@ -485,5 +485,17 @@
  "gift_next": "Next gift on day {day}: {n} pigeons",
  "gift_box_welcome": "A welcome gift for you!",
  "gift_box_day": "Day {day} gift!",
- "gift_box_tap": "Tap the box to open it"
+ "gift_box_tap": "Tap the box to open it",
+ "acc_title": "My account",
+ "acc_today": "Free pigeons today",
+ "acc_unlimited": "Unlimited",
+ "acc_of": "{n} of {max}",
+ "acc_gift": "Gift pigeons",
+ "acc_points": "Points",
+ "acc_until": "until {date}",
+ "acc_none": "Not active",
+ "acc_gold": "Gold pigeon",
+ "acc_invites": "Friends invited",
+ "acc_perks": "Your VIP perks",
+ "acc_gift_note": "Gift pigeons are used after today's free ones run out."
 }

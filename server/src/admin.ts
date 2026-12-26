@@ -5,12 +5,12 @@
 // announcements, errors and backups). An account is an admin if its verified email is in ADMIN_EMAILS
 // (default: the app owner's email), or by a role in admins/{uid} given from the admin page.
 import { getAuth } from 'firebase-admin/auth';
-import { db, FieldValue, isVip, requireUid, Timestamp, UserDoc } from './common';
+import { db, FieldValue, isVip, requireUid, Timestamp, todayUtc, UserDoc } from './common';
 import { pushTo, fmt } from './notify';
 import { env, HttpsError, onCall } from './runtime';
 import { normalize } from './moderation';
 import { listBackups } from './backup';
-import { LANGS } from './config';
+import { FREE_PIGEONS_PER_DAY, LANGS } from './config';
 import { translateAll } from './translate';
 
 export type Role = 'reviewer' | 'mod' | 'admin';
@@ -106,9 +106,29 @@ export const adminUser = onCall(async req => {
     ...(await nameOf(uid)), lang: u.lang, createdAt: ms(u.createdAt), lastActive: ms(u.lastActive),
     banned: !!u.banned, review: !!u.review, restrictedUntil: ms(u.restrictedUntil), warnings: (u.warnings ?? []).length,
     giftPigeons: u.giftPigeons ?? 0, points: u.points ?? 0, vipUntil: isVip(u) ? ms(u.vipUntil) : null,
+    ...(await accountDetails(uid, u)),
     reports: reports.docs.map(d => ({ id: d.id, reason: d.data().reason, at: ms(d.data().at), status: d.data().status ?? 'open' })),
   };
 });
+
+/** What else the account holds and does, for the admin page: pigeons left today, gold pigeon, invites, welcome week, activity counts. */
+async function accountDetails(uid: string, u: UserDoc) {
+  const x = u as any;
+  const count = (q: FirebaseFirestore.Query) => q.count().get().then(r => r.data().count).catch(() => null);
+  const [sent, received, chats] = await Promise.all([
+    count(db().collection('pigeons').where('from', '==', uid)),
+    count(db().collection('pigeons').where('toUid', '==', uid)),
+    count(db().collection('chats').where('members', 'array-contains', uid)),
+  ]);
+  const goldUntil = x.goldUntil?.toMillis?.() ?? null;
+  return {
+    freeToday: u.freeDate === todayUtc() ? (u.freeLeft ?? 0) : FREE_PIGEONS_PER_DAY, freePerDay: FREE_PIGEONS_PER_DAY,
+    goldUntil: goldUntil && goldUntil > Date.now() ? goldUntil : null, pigeonColor: x.settings?.pigeonColor ?? 'white',
+    invites: x.invites ?? 0, inviteCode: x.inviteCode ?? null, invitedBy: x.invitedBy ?? null,
+    welcomeOpened: x.welcomeOpened ? ms(x.welcomeOpened) : null, welcomeDays: x.welcomeDays ?? [],
+    city: u.city ?? '', sent, received, chats,
+  };
+}
 
 /** Opens a reported conversation. Only for a report that names this chat; always logged with the report id. */
 export const adminChat = onCall(async req => {

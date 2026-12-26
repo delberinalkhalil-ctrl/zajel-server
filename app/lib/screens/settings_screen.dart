@@ -15,6 +15,7 @@ import '../core/plat.dart';
 import '../core/push.dart';
 import '../core/session.dart';
 import '../widgets/common.dart';
+import '../widgets/account_card.dart';
 import '../widgets/invite_sheet.dart';
 import 'lock_screen.dart';
 import 'passport_screen.dart';
@@ -172,6 +173,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _bio.text = p.bio;
         }
         return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 16), children: [
+          AccountCard(me: me),
           LetterCard(
             margin: const EdgeInsets.only(bottom: 14),
             padding: EdgeInsets.zero,

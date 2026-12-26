@@ -485,5 +485,17 @@
  "gift_next": "המתנה הבאה ביום {day}: {n} יונים",
  "gift_box_welcome": "מתנת ברוכים הבאים בשבילך!",
  "gift_box_day": "מתנת יום {day}!",
- "gift_box_tap": "הקישו על הקופסה כדי לפתוח"
+ "gift_box_tap": "הקישו על הקופסה כדי לפתוח",
+ "acc_title": "החשבון שלי",
+ "acc_today": "יונים חינם היום",
+ "acc_unlimited": "ללא הגבלה",
+ "acc_of": "{n} מתוך {max}",
+ "acc_gift": "יוני מתנה",
+ "acc_points": "נקודות",
+ "acc_until": "עד {date}",
+ "acc_none": "לא פעיל",
+ "acc_gold": "יונת זהב",
+ "acc_invites": "חברים שהזמנת",
+ "acc_perks": "הטבות ה-VIP שלך",
+ "acc_gift_note": "יוני המתנה משמשות אחרי שהיונים החינמיות של היום נגמרות."
 }

@@ -14,6 +14,7 @@ import '../core/session.dart';
 import '../widgets/arrival_dialog.dart';
 import '../widgets/common.dart';
 import '../widgets/welcome_gift.dart';
+import '../widgets/account_card.dart';
 import 'calls.dart';
 import 'chat_screen.dart';
 import 'chats_screen.dart';
@@ -211,7 +212,8 @@ class _HomeShellState extends State<HomeShell> {
           Text(context.t('app_name'), style: const TextStyle(fontFamily: kTitleFont, fontWeight: FontWeight.w800, fontSize: 24, color: kParchment)),
         ]),
         actions: [
-          if (Cfg.storeEnabled) ...[PointsChip(points: me.points, vip: me.vip, onTap: () => go(storeTab)), const SizedBox(width: 6)],
+          if (Cfg.storeEnabled) ...[PointsChip(points: me.points, vip: me.vip, onTap: () => go(storeTab)), const SizedBox(width: 6)]
+          else ...[PigeonsChip(me: me, onTap: () => showAccountSheet(context, me)), const SizedBox(width: 6)],
           InkWell(
             customBorder: const CircleBorder(),
             onTap: () => go(meTab),
