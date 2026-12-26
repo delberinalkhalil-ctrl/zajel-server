@@ -278,9 +278,15 @@ class _SkyScreenState extends State<SkyScreen> {
                       onSelectionChanged: (s) => setState(() => _fast = s.first),
                     ),
                     const SizedBox(height: 16),
+                    if (inAir.length >= (me.vip ? Cfg.maxInAirVip : Cfg.maxInAir))
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Text(context.t('in_air_full', {'n': inAir.length}),
+                            textAlign: TextAlign.center, style: const TextStyle(color: kRed, fontWeight: FontWeight.w600, fontSize: 13.5)),
+                      ),
                     LaunchButton(
                       busy: _busy,
-                      onPressed: _busy || inAir.length >= Cfg.maxInAir ? null : () => _launch(me),
+                      onPressed: _busy || inAir.length >= (me.vip ? Cfg.maxInAirVip : Cfg.maxInAir) ? null : () => _launch(me),
                       label: Cfg.storeEnabled ? '${context.t('launch')}  ·  ${cost == 0 ? context.t('free') : context.t('n_points', {'n': cost})}' : context.t('launch'),
                     ),
                   ]),

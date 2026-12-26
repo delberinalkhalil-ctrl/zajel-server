@@ -527,4 +527,5 @@ T.update({
 "acc_invites": "Amici invitati",
 "acc_perks": "I tuoi vantaggi VIP",
 "acc_gift_note": "I piccioni in regalo si usano dopo quelli gratuiti del giorno.",
+"in_air_full": "Hai {n} piccioni in volo. Aspetta che uno atterri per inviarne un altro.",
 })

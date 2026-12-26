@@ -527,4 +527,5 @@ T.update({
 "acc_invites": "Friends invited",
 "acc_perks": "Your VIP perks",
 "acc_gift_note": "Gift pigeons are used after today's free ones run out.",
+"in_air_full": "You have {n} pigeons in the air. Wait until one lands to send another.",
 })

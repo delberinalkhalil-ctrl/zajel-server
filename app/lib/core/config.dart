@@ -18,6 +18,7 @@ class Cfg {
   static const costVideo = 50;
   static const freePerDay = 3;
   static const maxInAir = 3;
+  static const maxInAirVip = 10;
   static const maxPigeonLen = 400;
   static const maxMessageLen = 1000;
 

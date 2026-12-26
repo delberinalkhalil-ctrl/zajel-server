@@ -527,4 +527,5 @@ T.update({
 "acc_invites": "Amigos convidados",
 "acc_perks": "Suas vantagens VIP",
 "acc_gift_note": "Os pombos de presente são usados depois que os grátis do dia acabam.",
+"in_air_full": "Você tem {n} pombos no ar. Espere um pousar para enviar outro.",
 })

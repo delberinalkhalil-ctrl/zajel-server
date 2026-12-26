@@ -11,6 +11,8 @@ export const COST = FREE_MODE
 export const FREE_PIGEONS_PER_DAY = FREE_MODE ? FREE_MODE_DAILY_PIGEONS : 3;
 export const START_POINTS = 120;
 export const MAX_FLYING_PER_USER = 3;
+/** VIP accounts may have more pigeons in the air at once. */
+export const MAX_FLYING_VIP = 10;
 
 // Flight time grows with distance: FLIGHT_MIN_MS for the nearest place, FLIGHT_MAX_MS for the far side of the Earth.
 export const FLIGHT_MIN_MS = 3_000;

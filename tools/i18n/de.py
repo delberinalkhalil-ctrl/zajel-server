@@ -527,4 +527,5 @@ T.update({
 "acc_invites": "Eingeladene Freunde",
 "acc_perks": "Deine VIP-Vorteile",
 "acc_gift_note": "Geschenktauben werden genutzt, wenn die freien Tauben des Tages aufgebraucht sind.",
+"in_air_full": "Du hast {n} Tauben in der Luft. Warte, bis eine landet, um eine weitere zu senden.",
 })

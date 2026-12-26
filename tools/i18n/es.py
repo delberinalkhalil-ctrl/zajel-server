@@ -527,4 +527,5 @@ T.update({
 "acc_invites": "Amigos invitados",
 "acc_perks": "Tus ventajas VIP",
 "acc_gift_note": "Las palomas de regalo se usan cuando se acaban las gratuitas del día.",
+"in_air_full": "Tienes {n} palomas en el aire. Espera a que aterrice una para enviar otra.",
 })

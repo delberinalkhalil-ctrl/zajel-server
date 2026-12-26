@@ -1,7 +1,7 @@
 import { DocumentReference, DocumentSnapshot } from 'firebase-admin/firestore';
 import { logger } from './runtime';
 import { onCall } from './runtime';
-import { ACTIVE_WITHIN_DAYS, COST, FREE_MODE, FREE_PIGEONS_PER_DAY, MAX_FLYING_PER_USER, MAX_HOPS } from './config';
+import { ACTIVE_WITHIN_DAYS, COST, FREE_MODE, FREE_PIGEONS_PER_DAY, MAX_FLYING_PER_USER, MAX_FLYING_VIP, MAX_HOPS } from './config';
 import { bad, checkRestricted, db, fail, FieldValue, getUser, isVip, publicCity, requireUid, Timestamp, todayUtc, UserDoc } from './common';
 import { distanceKm, flightMs, LatLon } from './geo';
 import { checkText, MAX_PIGEON_LEN, normalize } from './moderation';
@@ -113,8 +113,12 @@ export const sendPigeon = onCall(async req => {
   const recent = await db().collection('pigeons').where('from', '==', uid).where('createdAt', '>=', weekAgo).orderBy('createdAt', 'desc').select('toUid').limit(100).get();
   const avoid = [...new Set(recent.docs.map(d => d.data().toUid as string | undefined).filter((x): x is string => !!x))].slice(0, 60);
 
-  const inAir = await db().collection('pigeons').where('from', '==', uid).where('status', 'in', ['waiting', 'flying']).count().get();
-  if (inAir.data().count >= MAX_FLYING_PER_USER) fail('too_many_in_air');
+  const [inAir, meSnap] = await Promise.all([
+    db().collection('pigeons').where('from', '==', uid).where('status', 'in', ['waiting', 'flying']).count().get(),
+    db().doc(`users/${uid}`).get(),
+  ]);
+  const maxInAir = meSnap.exists && isVip(meSnap.data() as UserDoc) ? MAX_FLYING_VIP : MAX_FLYING_PER_USER;
+  if (inAir.data().count >= maxInAir) fail('too_many_in_air');
 
   const userRef = db().doc(`users/${uid}`);
   const ref = db().collection('pigeons').doc();

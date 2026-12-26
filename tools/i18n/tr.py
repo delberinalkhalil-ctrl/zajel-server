@@ -527,4 +527,5 @@ T.update({
 "acc_invites": "Davet edilen arkadaşlar",
 "acc_perks": "VIP ayrıcalıkların",
 "acc_gift_note": "Hediye güvercinler, günün ücretsiz güvercinleri bitince kullanılır.",
+"in_air_full": "Havada {n} güvercinin var. Yenisini göndermek için birinin inmesini bekle.",
 })

@@ -48,6 +48,7 @@ var COST = FREE_MODE ? { extra: 0, dest: 0, fast: 0, voice: 0, video: 0 } : { ex
 var FREE_PIGEONS_PER_DAY = FREE_MODE ? FREE_MODE_DAILY_PIGEONS : 3;
 var START_POINTS = 120;
 var MAX_FLYING_PER_USER = 3;
+var MAX_FLYING_VIP = 10;
 var FLIGHT_MIN_MS = 3e3;
 var FLIGHT_MAX_MS = 15e3;
 var HALF_EARTH_KM = 20015;
@@ -715,8 +716,12 @@ var sendPigeon = onCall(async (req) => {
   const weekAgo = import_firestore.Timestamp.fromMillis(Date.now() - 7 * 864e5);
   const recent = await db().collection("pigeons").where("from", "==", uid).where("createdAt", ">=", weekAgo).orderBy("createdAt", "desc").select("toUid").limit(100).get();
   const avoid = [...new Set(recent.docs.map((d) => d.data().toUid).filter((x) => !!x))].slice(0, 60);
-  const inAir = await db().collection("pigeons").where("from", "==", uid).where("status", "in", ["waiting", "flying"]).count().get();
-  if (inAir.data().count >= MAX_FLYING_PER_USER) fail("too_many_in_air");
+  const [inAir, meSnap] = await Promise.all([
+    db().collection("pigeons").where("from", "==", uid).where("status", "in", ["waiting", "flying"]).count().get(),
+    db().doc(`users/${uid}`).get()
+  ]);
+  const maxInAir = meSnap.exists && isVip(meSnap.data()) ? MAX_FLYING_VIP : MAX_FLYING_PER_USER;
+  if (inAir.data().count >= maxInAir) fail("too_many_in_air");
   const userRef = db().doc(`users/${uid}`);
   const ref = db().collection("pigeons").doc();
   let pigeon;

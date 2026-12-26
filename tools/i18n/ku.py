@@ -527,4 +527,5 @@ T.update({
 "acc_invites": "Hevalên vexwendî",
 "acc_perks": "Avantajên te yên VIP",
 "acc_gift_note": "Kevokên diyarî piştî ku kevokên belaş ên îro biqedin tên bikaranîn.",
+"in_air_full": "{n} kevokên te li hewayê ne. Li bendê bimîne heta yek dakeve da ku yekî din bişînî.",
 })

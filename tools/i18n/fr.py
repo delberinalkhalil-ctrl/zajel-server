@@ -527,4 +527,5 @@ T.update({
 "acc_invites": "Amis invités",
 "acc_perks": "Vos avantages VIP",
 "acc_gift_note": "Les pigeons offerts servent après les pigeons gratuits du jour.",
+"in_air_full": "Vous avez {n} pigeons en vol. Attendez qu'un atterrisse pour en envoyer un autre.",
 })

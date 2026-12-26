@@ -497,5 +497,6 @@
  "acc_gold": "金色信鸽",
  "acc_invites": "已邀请好友",
  "acc_perks": "你的 VIP 特权",
- "acc_gift_note": "赠送信鸽在当日免费信鸽用完后使用。"
+ "acc_gift_note": "赠送信鸽在当日免费信鸽用完后使用。",
+ "in_air_full": "你有 {n} 只信鸽在飞行中。等其中一只降落后再发送。"
 }
