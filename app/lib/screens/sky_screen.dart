@@ -197,9 +197,11 @@ class _SkyScreenState extends State<SkyScreen> {
                           decoration: BoxDecoration(color: kParchmentDark, borderRadius: BorderRadius.circular(99)),
                           child: Text(
                             [
-                              !Cfg.storeEnabled
-                                  ? context.t('free_left_free', {'n': me.freeToday, 'max': Cfg.freeModeDailyPigeons})
-                                  : me.vip ? context.t('vip_unlimited') : context.t('free_left', {'n': me.freeToday, 'max': Cfg.freePerDay, 'cost': Cfg.costExtra}),
+                              me.vip
+                                  ? context.t('vip_unlimited')
+                                  : !Cfg.storeEnabled
+                                      ? context.t('free_left_free', {'n': me.freeToday, 'max': Cfg.freeModeDailyPigeons})
+                                      : context.t('free_left', {'n': me.freeToday, 'max': Cfg.freePerDay, 'cost': Cfg.costExtra}),
                               if (me.giftPigeons > 0) context.t('gift_left', {'n': me.giftPigeons}),
                             ].join(' · '),
                             maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
